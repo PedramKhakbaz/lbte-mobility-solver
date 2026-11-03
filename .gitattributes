@@ -1,0 +1,9 @@
+# Normalize source and documentation across operating systems.
+* text=auto eol=lf
+*.npz binary
+*.npy binary
+*.mat binary
+*.png binary
+*.pdf binary
+*.whl binary
+*.gz binary

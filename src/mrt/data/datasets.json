@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "Uniaxial.npz": {
+      "description": "Band extrema and valley orientations; the transport model uses case 26 by default.",
+      "sha256": "515b16b6235b4f14c126ff1be67e19f3b5a1b590db183733332829db1ae6fe6a"
+    },
+    "Biaxial.npz": {
+      "description": "Auxiliary structured band dataset; not used by the transport solver.",
+      "sha256": "0901bb43a13cd33d55696376b748a6ecb11d05e518fea0d5872c0c213326a903"
+    },
+    "benchmarks.json": {
+      "description": "Forty fixed numerical regression cases at 300 K and one Fermi level.",
+      "sha256": "0d68ef66c4ca5dc07d1a6563e273fbde7219683f219fe659bff068d48f7caf45"
+    }
+  }
+}

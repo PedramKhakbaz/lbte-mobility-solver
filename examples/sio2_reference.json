@@ -1,0 +1,8 @@
+{
+  "temperature_K": 300.0,
+  "fermi_eV": 0.0121,
+  "impurity_density_cm2": 1e12,
+  "top_dielectric": "vacuum",
+  "bottom_dielectric": "SiO2",
+  "label": "SiO2_reference"
+}

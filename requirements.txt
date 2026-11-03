@@ -1,0 +1,4 @@
+# Runtime dependencies. Installation with pip also reads pyproject.toml.
+numpy>=1.23
+scipy>=1.10
+threadpoolctl>=3

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this software when using it in your research."
+type: software
+title: "MRT-LBTE Mobility Solver"
+version: 0.2.0
+repository-code: "https://github.com/PedramKhakbaz/lbte-mobility-solver"
+authors:
+  - family-names: Khakbaz
+    given-names: Pedram
+    email: pedram.khakbaz@tuwien.at
+    affiliation: University of Udine, Italy
+abstract: >-
+  A Python package for low-field electron mobility in monolayer MoS2 using a
+  coupled linearized Boltzmann equation with phonon and charged-impurity
+  scattering, carrier screening, and a dielectric-dependent surface mode.
+keywords:
+  - MoS2
+  - electron mobility
+  - Boltzmann transport
+  - two-dimensional semiconductors

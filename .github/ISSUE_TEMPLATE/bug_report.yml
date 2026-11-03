@@ -1,0 +1,29 @@
+name: Numerical or software bug
+description: Report a reproducible discrepancy or execution failure.
+body:
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Configuration and command
+      description: Include the input JSON, exact command and grid settings.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Software environment
+      description: Package version or commit, Python/NumPy/SciPy versions, and operating system.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed and expected behavior
+      description: Include the relevant output or error, units, and the basis for the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Validation performed
+      description: Report relevant regression, analytic or grid-convergence checks.

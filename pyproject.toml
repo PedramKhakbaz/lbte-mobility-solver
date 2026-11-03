@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mos2-mrt"
+version = "0.2.0"
+description = "MRT-LBTE Mobility Solver: low-field electron mobility and sheet transport in monolayer MoS2"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Pedram Khakbaz", email = "pedram.khakbaz@tuwien.at"}]
+maintainers = [{name = "Pedram Khakbaz", email = "pedram.khakbaz@tuwien.at"}]
+keywords = ["MoS2", "mobility", "LBTE", "Boltzmann", "semiconductor", "transport"]
+dependencies = ["numpy>=1.23", "scipy>=1.10", "threadpoolctl>=3"]
+
+[project.urls]
+Repository = "https://github.com/PedramKhakbaz/lbte-mobility-solver"
+Issues = "https://github.com/PedramKhakbaz/lbte-mobility-solver/issues"
+Documentation = "https://github.com/PedramKhakbaz/lbte-mobility-solver#readme"
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
+dev = ["build>=1", "black>=24"]
+
+[project.scripts]
+mos2-mrt = "mrt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.package-data]
+mrt = ["data/*.npz", "data/*.json"]

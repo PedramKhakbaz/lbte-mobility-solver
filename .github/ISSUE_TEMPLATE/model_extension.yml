@@ -1,0 +1,24 @@
+name: Physical model extension
+description: Propose a material parameterization, scattering mechanism or numerical method.
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Physical question and observable
+      description: Specify the material, regime and decision the extension would support.
+    validations:
+      required: true
+  - type: textarea
+    id: model
+    attributes:
+      label: Proposed model and evidence
+      description: State equations, assumptions, parameter sources and limitations.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Minimum validation case
+      description: Describe an analytic limit or independent benchmark that can distinguish the change.
+    validations:
+      required: true

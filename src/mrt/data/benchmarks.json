@@ -1,0 +1,2972 @@
+[
+  {
+    "id": "benchmark_001",
+    "suites": [
+      "all",
+      "baseline"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.53,
+        3.1,
+        48.18
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_001"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 70.83823579020408,
+        "muZT_g": 70.83820998318987
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 5.860915546959755e-09,
+          "QA": 1.4301084810374408e-09,
+          "QB": 1.1021578930325698e-09,
+          "total": 5.844103556282532e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 5.860915546959755e-09,
+          "QA": 1.249130827687809e-09,
+          "QB": 1.4896650173205176e-09,
+          "total": 5.844104971526894e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_002",
+    "suites": [
+      "all",
+      "baseline"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        9.14,
+        4.8,
+        81.4
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_002"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 93.47719906688224,
+        "muZT_g": 93.47717529418374
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 7.02063470537651e-09,
+          "QA": 1.4456281699224642e-09,
+          "QB": 1.1281040651380822e-09,
+          "total": 7.0045651070006736e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 7.02063470537651e-09,
+          "QA": 1.2668969465884475e-09,
+          "QB": 1.5064374823268638e-09,
+          "total": 7.004566375131296e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_003",
+    "suites": [
+      "all",
+      "baseline"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        6.4,
+        1.82,
+        31.87
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_003"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 36.84390470804436,
+        "muZT_g": 36.843890428299964
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 3.14198372676652e-09,
+          "QA": 1.0794970800658556e-09,
+          "QB": 8.828039190402963e-10,
+          "total": 3.1312932312576454e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 3.14198372676652e-09,
+          "QA": 9.654573264954092e-10,
+          "QB": 1.1204162296355239e-09,
+          "total": 3.1312938574482376e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_004",
+    "suites": [
+      "all",
+      "baseline"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        23.0,
+        5.03,
+        12.4
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_004"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 29.344593590107507,
+        "muZT_g": 29.344570880794812
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 2.1880674551809505e-09,
+          "QA": 1.1701571628588321e-09,
+          "QB": 9.461091445373914e-10,
+          "total": 2.1798742371887768e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 2.1880674551809505e-09,
+          "QA": 1.0476072601889608e-09,
+          "QB": 1.209912717670051e-09,
+          "total": 2.1798747551209107e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_005",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        11.74
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_005"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 57.92087843625717,
+        "muZT_g": 57.92084869285229
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 4.749613369002957e-09,
+          "QA": 1.3408377265845772e-09,
+          "QB": 9.933392543250309e-10,
+          "total": 4.734037726948741e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 4.749613369002957e-09,
+          "QA": 1.1576628573493622e-09,
+          "QB": 1.3969999900619203e-09,
+          "total": 4.734039245226932e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_006",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        11.93
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_006"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 59.99567684472194,
+        "muZT_g": 59.99564688603768
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 5.008744587101618e-09,
+          "QA": 1.3494462289810453e-09,
+          "QB": 9.994751110544074e-10,
+          "total": 4.9925137887283664e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 5.008744587101618e-09,
+          "QA": 1.1649907696373018e-09,
+          "QB": 1.4059909480186982e-09,
+          "total": 4.992515388458799e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_007",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        11.9406
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_007"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 60.043987564388324,
+        "muZT_g": 60.043957598538924
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 5.0131720319055955e-09,
+          "QA": 1.3498572461576355e-09,
+          "QB": 9.997760573671898e-10,
+          "total": 4.9969328752026565e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 5.0131720319055955e-09,
+          "QA": 1.1653437980408874e-09,
+          "QB": 1.406419730428631e-09,
+          "total": 4.996934475959715e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_008",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        11.949
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_008"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 60.082282857482674,
+        "muZT_g": 60.08225288596104
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 5.01668214874925e-09,
+          "QA": 1.35018266499675e-09,
+          "QB": 1.0000143270770982e-09,
+          "total": 5.000436370492908e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 5.01668214874925e-09,
+          "QA": 1.165623304940987e-09,
+          "QB": 1.4067592142623033e-09,
+          "total": 5.000437972063377e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_009",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        11.954
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_009"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 60.10508240861512,
+        "muZT_g": 60.1050524337196
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 5.018772162989942e-09,
+          "QA": 1.3503762436958548e-09,
+          "QB": 1.0001560635638124e-09,
+          "total": 5.0025224441908886e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 5.018772162989942e-09,
+          "QA": 1.165789572502466e-09,
+          "QB": 1.4069611594748485e-09,
+          "total": 5.00252404624547e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_010",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        11.959
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_010"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 60.127885480377344,
+        "muZT_g": 60.12785550210975
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 5.020862667577767e-09,
+          "QA": 1.350569730589425e-09,
+          "QB": 1.0002977323337054e-09,
+          "total": 5.0046090088801076e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 5.020862667577767e-09,
+          "QA": 1.1659557612449969e-09,
+          "QB": 1.4071630087712053e-09,
+          "total": 5.004610611418755e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_011",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        11.99
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_011"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 61.47057198404563,
+        "muZT_g": 61.47054189772162
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 5.1991126156752515e-09,
+          "QA": 1.352804195872531e-09,
+          "QB": 1.0017119730639092e-09,
+          "total": 5.182413314038581e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 5.1991126156752515e-09,
+          "QA": 1.1677826330173144e-09,
+          "QB": 1.4095113943950019e-09,
+          "total": 5.182414972788239e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_012",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        11.9
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_012"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 59.85903561320168,
+        "muZT_g": 59.859005674840375
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 4.9962262002966806e-09,
+          "QA": 1.3482807390541434e-09,
+          "QB": 9.986217283655536e-10,
+          "total": 4.9800190728122666e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 4.9962262002966806e-09,
+          "QA": 1.1639897148192851e-09,
+          "QB": 1.4047750790990655e-09,
+          "total": 4.9800206696361e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_013",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        15.1
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_013"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 95.73302770093788,
+        "muZT_g": 95.7329944721337
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 8.009484852281806e-09,
+          "QA": 1.4641707061687982e-09,
+          "QB": 1.0812307644164162e-09,
+          "total": 7.98956207624898e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 8.009484852281806e-09,
+          "QA": 1.2626539017733623e-09,
+          "QB": 1.525805430764013e-09,
+          "total": 7.989564175546969e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_014",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        35.5
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_014"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 60.002590806677794,
+        "muZT_g": 60.00256511357472
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 4.622978894193612e-09,
+          "QA": 1.425662712305147e-09,
+          "QB": 1.1090315758999162e-09,
+          "total": 4.60847507467534e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 4.622978894193612e-09,
+          "QA": 1.2505158560301848e-09,
+          "QB": 1.4835257732151217e-09,
+          "total": 4.608476217889245e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_015",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        35.81
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_015"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 60.43351649765382,
+        "muZT_g": 60.433490751172826
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 4.65423303265083e-09,
+          "QA": 1.4267521677907085e-09,
+          "QB": 1.1092203039324689e-09,
+          "total": 4.639681427948206e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 4.65423303265083e-09,
+          "QA": 1.2511435713904206e-09,
+          "QB": 1.4847479229910598e-09,
+          "total": 4.639682577844257e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_016",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        36.2
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_016"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 60.579203421245424,
+        "muZT_g": 60.57917766597606
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 4.671991896977157e-09,
+          "QA": 1.4279483178051966e-09,
+          "QB": 1.1101947283895884e-09,
+          "total": 4.657394400617637e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 4.671991896977157e-09,
+          "QA": 1.252208842196043e-09,
+          "QB": 1.4859917848877505e-09,
+          "total": 4.657395554949286e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_017",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        11.0
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_017"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 45.69964426013867,
+        "muZT_g": 45.69962110664961
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 3.303106941907454e-09,
+          "QA": 1.2905073595792248e-09,
+          "QB": 1.0375545976780985e-09,
+          "total": 3.2918700513307927e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 3.303106941907454e-09,
+          "QA": 1.149499347953248e-09,
+          "QB": 1.3376947949608633e-09,
+          "total": 3.291870847859154e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_018",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        21.0
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_018"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 49.91383808984655,
+        "muZT_g": 49.91381404460885
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 3.6967653449373275e-09,
+          "QA": 1.3450076838267827e-09,
+          "QB": 1.0705340492819064e-09,
+          "total": 3.684442030150071e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 3.6967653449373275e-09,
+          "QA": 1.192384250934332e-09,
+          "QB": 1.395869034265211e-09,
+          "total": 3.6844429361506563e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_019",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        35.0
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_019"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 59.81965769404455,
+        "muZT_g": 59.81963201204891
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 4.600654639101348e-09,
+          "QA": 1.424130043434368e-09,
+          "QB": 1.107779621069823e-09,
+          "total": 4.586209157110418e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 4.600654639101348e-09,
+          "QA": 1.2491491692123032e-09,
+          "QB": 1.4819324466673539e-09,
+          "total": 4.5862102946975e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_020",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        57.9
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_020"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 80.44126157167476,
+        "muZT_g": 80.44123420823793
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 6.1731236801028485e-09,
+          "QA": 1.4896819178098996e-09,
+          "QB": 1.1487064470977925e-09,
+          "total": 6.156531980553201e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 6.1731236801028485e-09,
+          "QA": 1.3015687012616964e-09,
+          "QB": 1.5515585787567666e-09,
+          "total": 6.1565333830214854e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_021",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        65.0
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_021"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 87.67672626790298,
+        "muZT_g": 87.67669842217089
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 6.700801948386467e-09,
+          "QA": 1.5095670649709658e-09,
+          "QB": 1.1618036253659666e-09,
+          "total": 6.683689748281864e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 6.700801948386467e-09,
+          "QA": 1.3178046979086525e-09,
+          "QB": 1.5725926324343299e-09,
+          "total": 6.683691215867618e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_022",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        11.0
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_022"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 52.42540712765279,
+        "muZT_g": 52.42537822917283
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 4.347359325449495e-09,
+          "QA": 1.3112716438826694e-09,
+          "QB": 9.721682812271418e-10,
+          "total": 4.332414552384619e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 4.347359325449495e-09,
+          "QA": 1.1324375344858884e-09,
+          "QB": 1.366140791906727e-09,
+          "total": 4.33241598235866e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_023",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        21.0
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_023"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 138.05538229443093,
+        "muZT_g": 138.05534527165753
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 1.0278382358190795e-08,
+          "QA": 1.6177222520709672e-09,
+          "QB": 1.193893664979109e-09,
+          "total": 1.0258081994876784e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 1.0278382358190795e-08,
+          "QA": 1.3947772492327562e-09,
+          "QB": 1.685871484906503e-09,
+          "total": 1.0258084170603525e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_024",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        35.0
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_024"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 142.02437728080983,
+        "muZT_g": 142.0243396812872
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 1.0302880819711861e-08,
+          "QA": 1.6320692947126062e-09,
+          "QB": 1.2045626558019208e-09,
+          "total": 1.0282819536236894e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 1.0302880819711861e-08,
+          "QA": 1.4072048919699407e-09,
+          "QB": 1.7007984454757626e-09,
+          "total": 1.0282821685692816e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_025",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        57.9
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_025"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 142.02437728080983,
+        "muZT_g": 142.0243396812872
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 1.0302880819711861e-08,
+          "QA": 1.6320692947126062e-09,
+          "QB": 1.2045626558019208e-09,
+          "total": 1.0282819536236894e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 1.0302880819711861e-08,
+          "QA": 1.4072048919699407e-09,
+          "QB": 1.7007984454757626e-09,
+          "total": 1.0282821685692816e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_026",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        65.0
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_026"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 142.02437728080983,
+        "muZT_g": 142.0243396812872
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 1.0302880819711861e-08,
+          "QA": 1.6320692947126062e-09,
+          "QB": 1.2045626558019208e-09,
+          "total": 1.0282819536236894e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 1.0302880819711861e-08,
+          "QA": 1.4072048919699407e-09,
+          "QB": 1.7007984454757626e-09,
+          "total": 1.0282821685692816e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_027",
+    "suites": [
+      "all",
+      "baseline",
+      "sio2"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        3.9,
+        2.5,
+        55.6
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_027"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 64.25543356749051,
+        "muZT_g": 64.25542263007942
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 4.8871825764480285e-09,
+          "QA": 1.0607696766608872e-09,
+          "QB": 8.904422771849407e-10,
+          "total": 4.876435494194654e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 4.8871825764480285e-09,
+          "QA": 9.58758440732546e-10,
+          "QB": 1.099786032573544e-09,
+          "total": 4.876436058595404e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_028",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        25.0,
+        6.29,
+        57.9
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_028"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 103.81267429073948,
+        "muZT_g": 103.81264016422585
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 8.007273549421419e-09,
+          "QA": 1.6064385341506525e-09,
+          "QB": 1.2110569377284795e-09,
+          "total": 7.987725757045631e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 8.007273549421419e-09,
+          "QA": 1.3947107781498695e-09,
+          "QB": 1.6728936441979276e-09,
+          "total": 7.987727678310531e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_029",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        270.0,
+        6.29,
+        57.9
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_029"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 141.62415498236447,
+        "muZT_g": 141.62411736428285
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 1.0274797743765123e-08,
+          "QA": 1.6329826615796814e-09,
+          "QB": 1.2056265179342102e-09,
+          "total": 1.0254732799348813e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 1.0274797743765123e-08,
+          "QA": 1.4081839996771157e-09,
+          "QB": 1.7016976617066125e-09,
+          "total": 1.0254734948249782e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_030",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        57.9
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_030"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 149.25988772228865,
+        "muZT_g": 149.25984888059298
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 1.2243998614252138e-08,
+          "QA": 1.6986814458099654e-09,
+          "QB": 1.2284806839153749e-09,
+          "total": 1.222047361955807e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 1.2243998614252138e-08,
+          "QA": 1.4528085557048552e-09,
+          "QB": 1.7731995864639353e-09,
+          "total": 1.2220476208713707e-08
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_031",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        57.9
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_031"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 80.44126157167476,
+        "muZT_g": 80.44123420823793
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 6.1731236801028485e-09,
+          "QA": 1.4896819178098996e-09,
+          "QB": 1.1487064470977925e-09,
+          "total": 6.156531980553201e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 6.1731236801028485e-09,
+          "QA": 1.3015687012616964e-09,
+          "QB": 1.5515585787567666e-09,
+          "total": 6.1565333830214854e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_032",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 10000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        57.9
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "surface_energy",
+      "remote_surface_energy_meV": 57.9,
+      "label": "benchmark_032"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 106.88106523503444,
+        "muZT_g": 106.88102824012975
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 9.097538085341393e-09,
+          "QA": 1.6463489599206669e-09,
+          "QB": 1.1969478667527235e-09,
+          "total": 9.075158567144285e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 9.097538085341393e-09,
+          "QA": 1.410696036697107e-09,
+          "QB": 1.7180557387865858e-09,
+          "total": 9.075160947839064e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_033",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        57.9
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "surface_energy",
+      "remote_surface_energy_meV": 57.9,
+      "label": "benchmark_033"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 65.27947697113682,
+        "muZT_g": 65.27945077277673
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 5.036687700658288e-09,
+          "QA": 1.4435181514061781e-09,
+          "QB": 1.119096243688302e-09,
+          "total": 5.021510554720874e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 5.036687700658288e-09,
+          "QA": 1.264255473906073e-09,
+          "QB": 1.5026358621329694e-09,
+          "total": 5.021511781045384e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_034",
+    "suites": [
+      "all",
+      "baseline"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        300.0,
+        6.29,
+        11.96
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_034"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 60.13244651633916,
+        "muZT_g": 60.13241653739738
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 5.021280827234635e-09,
+          "QA": 1.3506084169499493e-09,
+          "QB": 1.0003260579606522e-09,
+          "total": 5.0050263806348144e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 5.021280827234635e-09,
+          "QA": 1.165988989533945e-09,
+          "QB": 1.4072033671189475e-09,
+          "total": 5.0050279832702694e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_035",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        330.0,
+        6.29,
+        11.96
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_035"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 67.3459930045956,
+        "muZT_g": 67.34596235947446
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 5.8345328974104174e-09,
+          "QA": 1.373795950000478e-09,
+          "QB": 1.0162848225963505e-09,
+          "total": 5.816590159233008e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 5.8345328974104174e-09,
+          "QA": 1.1854589341893168e-09,
+          "QB": 1.4314893316278095e-09,
+          "total": 5.81659197709539e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_036",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        330.0,
+        6.29,
+        11.96
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_036"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 67.3459930045956,
+        "muZT_g": 67.34596235947446
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 5.8345328974104174e-09,
+          "QA": 1.373795950000478e-09,
+          "QB": 1.0162848225963505e-09,
+          "total": 5.816590159233008e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 5.8345328974104174e-09,
+          "QA": 1.1854589341893168e-09,
+          "QB": 1.4314893316278095e-09,
+          "total": 5.81659197709539e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_037",
+    "suites": [
+      "all",
+      "baseline"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        57.9
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_037"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 80.44126157167476,
+        "muZT_g": 80.44123420823793
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 6.1731236801028485e-09,
+          "QA": 1.4896819178098996e-09,
+          "QB": 1.1487064470977925e-09,
+          "total": 6.156531980553201e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 6.1731236801028485e-09,
+          "QA": 1.3015687012616964e-09,
+          "QB": 1.5515585787567666e-09,
+          "total": 6.1565333830214854e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_038",
+    "suites": [
+      "all",
+      "baseline"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        24.0,
+        4.0,
+        16.67
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_038"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 29.0235286193496,
+        "muZT_g": 29.02350543136803
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 2.3232324045472616e-09,
+          "QA": 1.1981158925064308e-09,
+          "QB": 9.465116841173433e-10,
+          "total": 2.3141177953086638e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 2.3232324045472616e-09,
+          "QA": 1.0614221528800319e-09,
+          "QB": 1.2419862633279075e-09,
+          "total": 2.3141183925925994e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_039",
+    "suites": [
+      "all",
+      "baseline"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        5.09,
+        4.1,
+        93.07
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_039"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 89.67243526543854,
+        "muZT_g": 89.67241992600638
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 6.564095564571755e-09,
+          "QA": 1.2464414666419485e-09,
+          "QB": 1.0098481427227088e-09,
+          "total": 6.551176578486508e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 6.564095564571755e-09,
+          "QA": 1.107649393626922e-09,
+          "QB": 1.2973688745277346e-09,
+          "total": 6.551177387380389e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  },
+  {
+    "id": "benchmark_040",
+    "suites": [
+      "all"
+    ],
+    "config": {
+      "temperature_K": 300,
+      "fermi_eV": 0.012100000000000001,
+      "target_density_cm2": null,
+      "impurity_density_cm2": 1000000000000.0,
+      "top_dielectric": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bottom_dielectric": [
+        12.88,
+        6.29,
+        57.9
+      ],
+      "energy_step_eV": 0.001,
+      "energy_points": 150,
+      "angles": 16,
+      "strain_case": 26,
+      "lattice_m": 3.11e-10,
+      "thickness_m": 6.5e-10,
+      "relative_permittivity": 7.6,
+      "mass_density_kg_m2": 3.1e-06,
+      "sound_velocity_m_s": 6600.0,
+      "remote_model": "coupled_upper",
+      "remote_surface_energy_meV": null,
+      "label": "benchmark_040"
+    },
+    "metrics": {
+      "meta": {
+        "n0": 10270497042252.295,
+        "n0K": 10098110554197.977,
+        "n0QA": 114924325369.5451,
+        "n0QB": 57462162684.77255,
+        "muAT_g": 80.44126157167476,
+        "muZT_g": 80.44123420823793
+      },
+      "armchair": {
+        "lambda_eff": {
+          "K": 6.1731236801028485e-09,
+          "QA": 1.4896819178098996e-09,
+          "QB": 1.1487064470977925e-09,
+          "total": 6.156531980553201e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.1977439609,
+          "QA": 66266.10469702566,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86790.1375045705
+        }
+      },
+      "zigzag": {
+        "lambda_eff": {
+          "K": 6.1731236801028485e-09,
+          "QA": 1.3015687012616964e-09,
+          "QB": 1.5515585787567666e-09,
+          "total": 6.1565333830214854e-09
+        },
+        "v_inj_ch": {
+          "K": 87257.19774396087,
+          "QA": 55592.29088958924,
+          "QB": null,
+          "total": null,
+          "K_QA_only": 86552.64086630763
+        }
+      }
+    }
+  }
+]

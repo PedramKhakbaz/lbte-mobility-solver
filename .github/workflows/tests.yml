@@ -1,0 +1,94 @@
+name: Tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: python -m pip install .
+      - name: Unit and reduced integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Baseline regression
+        run: python -m mrt validate --suite baseline --output checks/regression.json
+      - name: Retain regression report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: regression-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: checks/*.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  package:
+    name: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install runtime and build tools
+        run: python -m pip install . build
+      - name: Full numerical regression
+        run: python -m mrt validate --suite all --output checks/all.json
+      - name: Build source archive and rebuild wheel from it
+        run: |
+          python -m build --sdist
+          python -m pip wheel --no-deps dist/*.tar.gz --wheel-dir wheelhouse
+          python -m pip install --force-reinstall --no-deps wheelhouse/*.whl
+      - name: Smoke check outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: python -m mrt validate --suite sio2 --output "${{ github.workspace }}/checks/installed.json"
+      - name: Retain regression and distribution artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: distribution-and-validation
+          path: |
+            checks/*.json
+            dist/*.tar.gz
+            wheelhouse/*.whl
+          if-no-files-found: ignore
+          retention-days: 14
+
+  checks:
+    name: checks
+    if: always()
+    needs: [test, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require successful tests and package checks
+        env:
+          TEST_RESULT: ${{ needs.test.result }}
+          PACKAGE_RESULT: ${{ needs.package.result }}
+        run: |
+          test "$TEST_RESULT" = success
+          test "$PACKAGE_RESULT" = success
