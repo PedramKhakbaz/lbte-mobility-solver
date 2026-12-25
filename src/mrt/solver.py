@@ -8,6 +8,7 @@ import time
 import numpy as np
 import scipy
 from threadpoolctl import threadpool_limits
+from .acoustic import solve_acoustic
 from .bands import build_bands
 from .config import SolverConfig
 from .constants import Q
@@ -63,8 +64,15 @@ def run_material(material, state, *, threads=1):
     validate_material(material)
     if type(threads) is not int or threads < 1:
         raise ValueError("threads must be a positive integer")
-    config = _kq_config(material, state)
-    result = _solve_kq(config, threads, material)
+    if material["model"] == "elliptic-acoustic":
+        validate_state(state)
+        with threadpool_limits(limits=threads), np.errstate(
+            over="raise", divide="raise", invalid="raise"
+        ):
+            result = solve_acoustic(material, state)
+    else:
+        config = _kq_config(material, state)
+        result = _solve_kq(config, threads, material)
     result["material"] = material
     result["state"] = state
     result["provenance"] = {

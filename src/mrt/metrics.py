@@ -161,6 +161,8 @@ def assemble_metrics(bands, config, ef_eV, populations, response):
 
 def bridge(metrics, lengths_nm=(10, 20, 50)):
     """Mean-free-path proxies for transmission and ballisticity at given lengths."""
+    if not isinstance(metrics, dict) or not {"armchair", "zigzag"} <= metrics.keys():
+        raise ValueError("bridge requires a K/Q result with mean-free-path diagnostics")
     rows = []
     for length in lengths_nm:
         if not np.isfinite(length) or length <= 0:

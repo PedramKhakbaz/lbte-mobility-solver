@@ -1,4 +1,4 @@
-"""Material parameters and the transition graph of the hexagonal K/Q model."""
+"""Versioned material inputs and the hexagonal K/Q transition graph."""
 
 from importlib.resources import files
 import json
@@ -88,6 +88,37 @@ def _validate_kq(material):
         _number(f"D0_eV_per_m.{key}", x, minimum=0)
 
 
+def _validate_acoustic(material):
+    if material["carrier"] not in ("electron", "hole"):
+        raise ValueError("carrier must be electron or hole")
+    _positive("elastic_modulus_N_m", material["elastic_modulus_N_m"])
+    valleys = material["valleys"]
+    if not isinstance(valleys, list) or not valleys:
+        raise ValueError("valleys must be a nonempty array")
+    names = set()
+    for i, valley in enumerate(valleys):
+        _fields(
+            valley,
+            ("id", "edge_eV", "m1_m0", "m2_m0", "angle_deg", "copies", "spin", "D1_eV"),
+            name=f"valleys[{i}]",
+        )
+        name = valley["id"]
+        if not isinstance(name, str) or not name.strip() or name in names:
+            raise ValueError("Valley id must be unique and nonempty")
+        names.add(name)
+        for key in ("m1_m0", "m2_m0", "D1_eV"):
+            _positive(key, valley[key])
+        for key in ("copies", "spin"):
+            if type(valley[key]) is not int or valley[key] < 1:
+                raise ValueError(f"{key} must be a positive integer")
+        if valley["spin"] not in (1, 2):
+            raise ValueError("spin must be 1 or 2")
+        _number("angle_deg", valley["angle_deg"])
+        _number("edge_eV", valley["edge_eV"], minimum=0)
+    if min(v["edge_eV"] for v in valleys) != 0:
+        raise ValueError("At least one valley must set edge_eV to zero")
+
+
 def validate_material(material):
     """Check completeness, units encoded in keys and supported model topology."""
     common = ("schema_version", "id", "revision", "source", "model", "carrier")
@@ -102,6 +133,9 @@ def validate_material(material):
         _fields(material, (*common, "layer", "bands", "screening", "phonon_meV",
                            "D1_eV", "D0_eV_per_m"), name="material")
         _validate_kq(material)
+    elif material["model"] == "elliptic-acoustic":
+        _fields(material, (*common, "elastic_modulus_N_m", "valleys"), name="material")
+        _validate_acoustic(material)
     else:
         raise ValueError(f"Unsupported material model: {material['model']}")
 

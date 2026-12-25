@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "rotated-valleys",
+  "revision": "1",
+  "source": "Synthetic example for testing rotation and carrier counting.",
+  "model": "elliptic-acoustic",
+  "carrier": "hole",
+  "elastic_modulus_N_m": 120,
+  "valleys": [
+    {
+      "id": "A", "edge_eV": 0.0, "m1_m0": 0.3, "m2_m0": 1.2,
+      "angle_deg": 30, "copies": 1, "spin": 2, "D1_eV": 4.0
+    },
+    {
+      "id": "B", "edge_eV": 0.05, "m1_m0": 0.5, "m2_m0": 0.5,
+      "angle_deg": 0, "copies": 2, "spin": 1, "D1_eV": 5.0
+    }
+  ]
+}
