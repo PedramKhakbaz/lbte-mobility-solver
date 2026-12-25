@@ -20,7 +20,7 @@ Use a new output path for a repeated run. The solver refuses to replace previous
 results. Keep generated results and build products out of commits; the bundled
 datasets and benchmark definitions are intentional versioned inputs.
 
-## Scientific change discipline
+## Changes to the physics or numerics
 
 - Keep software refactoring distinct from changes to physical equations,
   material parameters or numerical approximations.
@@ -50,5 +50,5 @@ illustrations separately from independently benchmarked material models.
 
 Work on a short-lived branch from `main`. Use a focused commit title such
 as `test: check the acoustic limit of the K/Q operator`. In the pull
-request, explain which observable changes and how it was checked. Follow
-[the release procedure](docs/RELEASING.md) for versioned distributions.
+request, explain which observable changes and how it was checked. See
+[building a distribution](docs/RELEASING.md) for packaging checks.

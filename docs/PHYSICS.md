@@ -60,10 +60,21 @@ include a complete two-polar-dielectric spectrum.
 
 ## Transport solve
 
-All scattering contributions are assembled before solving the coupled linearized
-Boltzmann equation. Individual mobilities are not combined using Matthiessen's
-rule. The discrete operator includes Fermi occupation and vacancy factors and
-final-state phase-space weights.
+Equation 3.23 in Section 3.2 of [Khakbaz's doctoral thesis](https://air.uniud.it/handle/11390/1224190)
+expresses the response to a field along direction $d$ as
+
+$$
+\left(\sum_s M_s\right)g_d = G_d .
+$$
+
+Each $M_s$ describes one scattering mechanism. The code combines the
+transition kernels before assembling the collision operator, with the
+same equilibrium occupations and final-state weights for each mechanism.
+The unknown $g_d$ describes the common response of the coupled valleys.
+[The discrete equations](NUMERICAL_METHOD.md#coupled-collision-operator)
+give the phase-space factors and the normalization of the driving term.
+This treatment retains transitions between valleys and between energies
+that would be absent from an average of scalar mobilities.
 
 The sparse reduced systems are solved by SciPy's SuperLU interface. A uniform
 rescaling controls numerical magnitude without changing the equations. Selected

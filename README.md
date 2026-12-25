@@ -1,60 +1,97 @@
 # MRT-LBTE Mobility Solver
 
-Calculate low-field carrier mobility and sheet resistance in two-dimensional
-semiconductors. Supply a material file with the band and scattering parameters
-and a state file with the temperature, carrier density or Fermi level and,
-where applicable, the dielectric environment.
+[![Tests](https://github.com/PedramKhakbaz/lbte-mobility-solver/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/PedramKhakbaz/lbte-mobility-solver/actions/workflows/tests.yml)
+[Quick start](#quick-start) · [Add a material](docs/MATERIALS.md) · [Theory](docs/PHYSICS.md) · [Verification](docs/VALIDATION.md) · [Cite](#citation-and-licenses)
 
-The momentum relaxation time (MRT) formulation solves the linearized Boltzmann
-transport equation (LBTE) for coupled K and Q electron valleys. A separate
-analytical model covers rotated parabolic valleys in the elastic acoustic limit.
+MRT-LBTE calculates low-field carrier mobility, valley populations and sheet
+resistance in two-dimensional semiconductors. It solves the linearized
+Boltzmann transport equation (LBTE) for coupled K and Q electron valleys
+using a momentum relaxation time (MRT) formulation.
 
-| Model | Use it for | Examples and evidence |
-| --- | --- | --- |
-| `hexagonal-kq` | Two K and six Q electron pockets, intrinsic phonons and optional screened impurity and remote-mode scattering | [MoS₂ reference](docs/VALIDATION.md) with 40 numerical cases. [MoSe₂, WS₂ and WSe₂ examples](docs/TMDC_EXAMPLES.md) with intrinsic phonons only |
-| `elliptic-acoustic` | Any number of parabolic electron or hole pockets, with a separate mass tensor and orientation per group | [Synthetic hole valleys](examples/materials/rotated-valleys.json) with analytical and symmetry tests |
+**Dr. Pedram Khakbaz** developed the underlying transport model extensions
+during his [PhD at the University of Udine, Italy](https://air.uniud.it/handle/11390/1224190).
+The Python package includes a MoS₂ reference calculation and editable
+material files for other 2D semiconductors.
 
-## Install and run
+## How does the substrate affect mobility?
 
-Use Python 3.10 or later. From the repository root, install in a virtual
-environment. On Windows, activate with `.venv\Scripts\Activate.ps1`.
+Changing the substrate changes both the screening of charged impurities
+and the remote phonon contribution. The example below keeps the MoS₂ bands,
+temperature, mobile density and impurity density fixed. Only the lower
+dielectric changes.
+
+![Calculated armchair mobility and sheet resistance in monolayer MoS₂ for eight substrates at 300 K. SiO₂ gives 64.26 cm² per volt second and 9.46 kilohms per square.](docs/figures/dielectrics.svg)
+
+These are calculated values for the [specified dielectric parameters](docs/PARAMETERS.md#dielectrics)
+and a single remote phonon branch. The SiO₂ point is the quick-start case.
+[Reproduce the figure and export the numerical values](examples/README.md#compare-eight-substrates).
+
+## Quick start
+
+Use **Python 3.10 or later**. [Download the source ZIP](https://github.com/PedramKhakbaz/lbte-mobility-solver/archive/refs/heads/main.zip)
+and extract it, or clone the repository.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install .
-mrt-lbte --version
+git clone https://github.com/PedramKhakbaz/lbte-mobility-solver.git
+cd lbte-mobility-solver
 ```
 
-Reproduce the MoS₂ example with vacuum above the layer and SiO₂ below it.
+Run the following commands from the directory containing `pyproject.toml`.
+
+**Linux and macOS**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+```
+
+**Windows PowerShell**
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install .
+```
+
+**Run MoS₂ on SiO₂** using the same two commands on any platform.
 
 ```bash
 mrt-lbte material-template --output results/mos2.json
-mrt-lbte check-material results/mos2.json
 mrt-lbte run --material results/mos2.json --state examples/states/sio2.json --output results/sio2.json
 ```
 
-At 300 K, a Fermi level of +12.1 meV and 10¹² cm⁻² charged impurities,
-the reference grid gives an armchair mobility of **64.2554 cm²/(V s)**
-and a mobile sheet density of **1.02705 × 10¹³ cm⁻²**. The result file
-contains both inputs, their hashes, the populations, transport coefficients
-and diagnostics. Use a fresh output path for each run.
+The [state file](examples/states/sio2.json) sets the Fermi level 12.1 meV
+above the conduction-band minimum at 300 K. The expected mobile sheet
+density is 1.02705 × 10¹³ cm⁻². The armchair mobility is **64.2554 cm²/(V s)**
+and the sheet resistance is **9.458 kΩ/□**.
 
-Try a second compound at a fixed mobile density of 10¹² cm⁻².
+The terminal shows the main results. Open `results/sio2.json` for the full
+inputs, per-valley populations, numerical diagnostics and model limits.
+Choose a new output path when repeating a calculation. If the command is
+outside your shell's search path, use `python -m mrt` in place of `mrt-lbte`.
 
-```bash
-mrt-lbte run --material examples/materials/ws2.json --state examples/states/intrinsic.json --output results/ws2.json
-```
+## Choose a transport model
 
-These examples have different environments and carrier controls. For a
-material comparison, use the same physical conditions and check the grid
-for each compound.
+| Model | Bands and scattering | Available inputs |
+| --- | --- | --- |
+| `hexagonal-kq` | Two K and six Q electron valleys. Intrinsic acoustic, optical and intervalley phonons, with optional screened impurities and a remote surface mode. | [MoS₂ reference](docs/MOS2.md) and intrinsic [MoSe₂, WS₂ and WSe₂ examples](docs/TMDC_EXAMPLES.md) |
+| `elliptic-acoustic` | Rotated parabolic electron or hole valleys. Elastic intravalley acoustic scattering in equipartition. Returns the full in-plane mobility tensor. | [Two synthetic hole valleys](examples/materials/rotated-valleys.json) |
 
-## Add a material
+For a material within either model, provide its band and scattering data in
+one JSON file. Keep temperature, carrier density or Fermi level, and the
+environment in a separate state file. The [input guide](docs/MATERIALS.md)
+defines the units, energy references and valley multiplicities.
 
-Follow [the input guide](docs/MATERIALS.md) to choose a model, enter units
-and count valley copies. A new material that fits either model requires
-only a JSON file. The same calculation is available from Python.
+The MoS₂ regression suite covers the unstrained reference. The other TMDC
+files illustrate parameter conversion and numerical sensitivity. Inelastic
+scattering between arbitrary sets of valleys requires additional physics.
+The solver does not calculate metal contacts, high-field transport or
+self-consistent device electrostatics.
+
+## Python example
+
+This calculation sets the mobile sheet density for an intrinsic WS₂ example.
 
 ```python
 from mrt import run_material
@@ -63,15 +100,16 @@ from mrt.io import read_json
 material = read_json("examples/materials/ws2.json")
 state = {"temperature_K": 300, "target_density_cm2": 1e12}
 result = run_material(material, state)
+
 print(result["sheet_transport"]["armchair"]["mobility_cm2_V_s"])
+print(result["diagnostics"]["resolved_fermi_eV"])
 ```
 
-The Python distribution remains `mos2-mrt`. The `mos2-mrt` and `mrt-lbte`
-commands share the same interface, also available via `python -m mrt`.
-Existing `solve`, `sweep`, `SolverConfig` and `solve()` calls use the
-[MoS₂ configuration](docs/MOS2.md). Use `run` for separate material and state files.
+The distribution name is `mos2-mrt`. Both `mrt-lbte` and `mos2-mrt` expose
+the same commands. Existing `SolverConfig`, `solve` and `sweep` workflows
+are described in the [MoS₂ guide](docs/MOS2.md).
 
-## Reproduce the checks
+## Numerical verification
 
 ```bash
 python -m unittest discover -s tests -v
@@ -79,31 +117,20 @@ mrt-lbte validate --suite all --output checks/mos2.json
 python examples/replay_mos2.py
 ```
 
-The two MoS₂ runs check the original and material-file interfaces against
-the same 960 reference values. The [validation notes](docs/VALIDATION.md)
-describe the independent analytical tests and their limits.
+The two interfaces compare against the same 40 MoS₂ records and 960
+reference quantities. An independent test checks the discrete solver against
+the closed-form acoustic limit. See [verification](docs/VALIDATION.md)
+for the scope of each test and [the numerical method](docs/NUMERICAL_METHOD.md)
+for the collision operator and valley weights.
 
-The calculations describe in-plane transport. They exclude contact resistance,
-high-field transport and self-consistent device electrostatics. For a different
-valley structure with inelastic intervalley scattering, the collision operator
-must include the appropriate transitions. Changing the material name cannot
-supply those processes.
+## Citation and licenses
 
-## Documentation
+Cite [MRT-LBTE Mobility Solver](CITATION.cff) with the version or commit
+used in your calculation. Include the sources of the material parameters.
+[Scientific background](AUTHORS.md) lists the thesis and earlier model.
 
-- [Material and state files](docs/MATERIALS.md) and [TMDC input sources](docs/TMDC_EXAMPLES.md)
-- [MoS₂ calculations, sweeps and exports](docs/MOS2.md) and [parameters](docs/PARAMETERS.md)
-- [Physical assumptions](docs/PHYSICS.md), [numerical method](docs/NUMERICAL_METHOD.md) and [units](docs/UNITS_AND_CONVENTIONS.md)
-- [Data provenance](docs/DATA_AND_REPRODUCIBILITY.md) and [numerical checks](docs/VALIDATION.md)
-- [Contributing](CONTRIBUTING.md), [release procedure](docs/RELEASING.md) and [changes](CHANGELOG.md)
+- Software and documentation are distributed under the [MIT License](LICENSE).
+- Original data are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  See [copyright and attribution](NOTICE.md) and [data provenance](docs/DATA_AND_REPRODUCIBILITY.md).
 
-## Citation and permissions
-
-Developed and maintained by [Pedram Khakbaz](AUTHORS.md). The underlying
-research was carried out at the University of Udine. Cite the software
-using [CITATION.cff](CITATION.cff), identify the commit or release and
-cite the parameter sources used in the calculation.
-
-The software uses the [MIT License](LICENSE). Original data are available
-under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-See [NOTICE.md](NOTICE.md) for attribution and scope.
+[Examples](examples/README.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/PedramKhakbaz/lbte-mobility-solver/issues)
