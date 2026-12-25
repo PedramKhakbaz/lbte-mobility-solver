@@ -1,5 +1,8 @@
 # Numerical method and valley mobility assembly
 
+These equations apply to the coupled K/Q electron model. The continuum
+acoustic equations are given in [the material guide](MATERIALS.md).
+
 This document specifies the implemented discrete equations. The physical regime
 and omitted mechanisms are described in [PHYSICS.md](PHYSICS.md).
 

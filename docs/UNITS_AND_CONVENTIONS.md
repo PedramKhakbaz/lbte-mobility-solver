@@ -1,5 +1,9 @@
 # Units and conventions
 
+These conventions apply to K/Q electron transport. The [material guide](MATERIALS.md)
+specifies hole excitation energies, rotation angles and tensor output for
+the parabolic acoustic model.
+
 ## Inputs and internal quantities
 
 | Quantity | Input or internal convention |

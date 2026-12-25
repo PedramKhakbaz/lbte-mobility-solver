@@ -1,78 +1,63 @@
-# Repository and release procedure
+# Branches and releases
 
-## Repository identity
+## Review workflow
 
-- Repository: [PedramKhakbaz/lbte-mobility-solver](https://github.com/PedramKhakbaz/lbte-mobility-solver)
-- SSH remote: `git@github.com:PedramKhakbaz/lbte-mobility-solver.git`
-- Software title: **MRT-LBTE Mobility Solver**
-- Python distribution and command: `mos2-mrt`
-- Python import: `mrt`
+Keep `main` installable. Start each change from an up-to-date `main` and
+use a short-lived branch for a material, model or fix. Keep material files
+in the tree so a single revision can run all examples.
 
-The source-package directory is the repository root. Keep the enclosing research
-workspace, local execution records, generated outputs and built distributions
-outside the tracked source set. Preserve the numeric band datasets and benchmark
-inputs included under `src/mrt/data`.
+```bash
+git switch main
+git pull --ff-only
+git switch -c feature/valley-inputs
+```
 
-Suggested repository description:
+Commit the physical change with its tests and cite the parameter source.
+Separate refactors that should preserve benchmark values from changes
+to equations or numerical approximations. Before pushing, inspect
+`git diff --cached` and run the [checks](VALIDATION.md). Open a pull
+request with the affected quantities, scope, new assumptions and evidence.
 
-> Python solver for low-field electron mobility using the multivalley linearized Boltzmann transport equation (LBTE), with phonon, impurity and remote-mode scattering. Current parameterization: monolayer MoS2.
-
-Suggested topics: `boltzmann-transport-equation`, `linearized-boltzmann`,
-`carrier-mobility`, `semiconductor-physics`, `2d-materials`, `mos2`, `python`,
-`carrier-scattering`.
-
-## Initial baseline and repository settings
-
-Record the complete tested Python baseline in one initial commit. Do not invent
-a sequence of earlier commits. A suitable title is
-`chore: initialize MRT-LBTE Python solver with regression benchmarks`.
-Create a version tag only after the corresponding commit passes the checks below.
-
-Keep the repository private and without an open-source license until the
-maintainer explicitly chooses otherwise and code/data distribution permissions
-have been reviewed. Do not publish automatically from the CI workflow.
-
-After the first push, use `main` as the default branch, enable Issues, and prevent
-force pushes and deletion of `main`. Require the `checks` job from the `Tests` workflow for
-merges once that status exists. Mandatory pull-request approval is optional for
-a solo-maintainer repository. These are settings to apply in GitHub; merely
-adding this document does not configure them. Protection availability for a
-private repository depends on the account plan; see
-[GitHub's protected-branch documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+The recommended GitHub rules for `main` require a pull request and the
+`checks` status from [Tests](../.github/workflows/tests.yml), and block
+deletion and force pushes. Configure these in the repository settings
+where available. A solo maintainer can use the checks without requiring
+a second approver.
 
 ## Continuous integration
 
-The `Tests` workflow runs unit tests and the nine-case baseline regression on
-Linux, macOS and Windows with Python 3.10 and 3.12. A separate Linux job runs all
-40 numerical cases, builds a source distribution, rebuilds a wheel from that
-source archive and runs an installed-wheel smoke check outside the checkout.
-Regression reports and distribution artifacts are retained as workflow artifacts.
+The workflow runs the test suite and nine baseline records on Linux, macOS
+and Windows for Python 3.10 and 3.12. A Linux packaging job runs all 40
+reference cases, creates the source archive, builds a wheel from that archive,
+installs it and runs a smoke test outside the checkout. The final `checks`
+job requires the matrix and packaging jobs to succeed.
 
-The stable `checks` job requires both the platform matrix and package job to
-succeed. It can be used as the branch-protection status. The workflow has no
-publishing credentials or automatic repository/release mutation. Retaining
-artifacts and passing local checks do not imply that remote CI has run.
+For changes to the explicit inputs, run `python examples/replay_mos2.py`
+separately. For updates to the examples, run `python examples/tmdc_sensitivity.py`
+and review the [comparison table](TMDC_EXAMPLES.md).
 
-## Release checks
+## Preparing a release
 
-1. Run unit tests and the full fixed numerical regression suite. Record the exact
-   commit, Python/dependency versions and results. Investigate any changed
-   observable before changing reference values or tolerances.
-2. Check parameter units, model limits, examples, dataset hashes and author
-   metadata. Update the changelog for actual changes and keep versions aligned
-   in `pyproject.toml`, `mrt.__version__`, result provenance and `CITATION.cff`.
-3. Build the wheel and source distribution. Test installation and an example
-   outside the checkout. Check that datasets are included and local paths,
-   execution logs and unrelated workspace files are excluded.
-4. Ensure remote CI is green for the commit to be tagged. A local pass does not
-   replace the platform checks.
-5. With maintainer approval, tag the tested commit, for example `v0.2.0`, and
-   create a release containing the source archive, wheel and validation summary.
-   Preserve existing release tags and artifacts; corrections receive a new
-   version.
-6. Decide separately whether to publish publicly, select a software/data license,
-   or archive a release with a DOI service. Add a DOI to citation metadata only
-   after it has actually been assigned.
+1. Review the code lineage, prior implementations, numerical archives and
+   third-party parameter sources. Record distribution permissions and any
+   required acknowledgements for each component. Agree on code and data
+   licenses with the relevant rights holders. Update [the notice](../NOTICE.md)
+   and package metadata to match.
+2. Review reachable commits, branches, tags, issues, pull requests, workflow
+   logs, artifacts and release files before changing visibility. Check author
+   contact details, third-party notices, credentials, local paths and
+   unpublished data. A change to the working tree leaves earlier commits
+   intact. See [GitHub visibility changes](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility).
+3. Choose a version, remove the development suffix for a release, and align
+   `pyproject.toml`, `mrt.__version__`, `CITATION.cff` and the changelog.
+   State which materials have numerical benchmarks and which are examples.
+4. Run `python -m build`, inspect both archives and check installation in a
+   fresh environment. Confirm both commands, source and dataset hashes,
+   documentation links and the full reference replay. Record software versions.
+5. After review and merge, verify the checks on the exact commit on `main`.
+   With maintainer approval, create an annotated `vX.Y.Z` tag on that commit,
+   attach the tested archives, checksums and test summary, and publish the
+   release. Keep tags immutable and issue a new version for corrections.
 
-A change in packaging or repository organization does not justify calling the
-physical model validated for a new material or parameter regime.
+Changing repository visibility, publishing a package and registering a DOI
+are separate maintainer decisions. Add a DOI to the citation once assigned.

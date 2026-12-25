@@ -1,6 +1,20 @@
 # Changelog
 
-## 0.2.0 — Python baseline
+## Unreleased
+
+- Add `mrt-lbte run` and `mrt.run_material` with separate material and state
+  inputs. Keep the existing MoS₂ commands, Python API and reference records.
+- Name the directed K/Q phonon channels, support explicit band edges and
+  parabolic bands, and report the realized grid thresholds and input hashes.
+- Add an analytical elastic acoustic model for rotated electron or hole
+  valleys with sheet conductivity and resistivity tensors.
+- Preserve exactly grid-aligned intrinsic phonon energies across floating
+  point unit conversions. Results on some custom grids can change by one
+  threshold bin. The 40 reference cases are unchanged.
+- Include intrinsic MoSe₂, WS₂ and WSe₂ examples with input sources,
+  numerical sensitivity checks and a script for replaying the MoS₂ cases.
+
+## 0.2.0 (Python baseline)
 
 - Coupled low-field MoS₂ transport with bundled band datasets, intrinsic phonons,
   charged impurities, carrier screening and a single remote surface mode.
@@ -11,6 +25,3 @@
 - Forty fixed regression cases, 960 comparisons and 28 unit/integration tests.
 - Standalone wheel/source packaging, author/citation metadata, installation and
   parameter documentation, contribution guidelines and cross-platform CI.
-
-The numerical reference data and model equations are unchanged by the repository
-documentation and workflow setup.

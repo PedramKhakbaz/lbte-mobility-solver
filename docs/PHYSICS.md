@@ -1,5 +1,9 @@
 # Physical model and numerical representation
 
+This chapter describes the MoS₂ reference and the coupled K/Q model.
+See [material inputs](MATERIALS.md) for user-defined bands, intrinsic-only
+runs and the separate parabolic acoustic model.
+
 ## Observable and regime
 
 The solver predicts low-field, in-plane electron mobility in monolayer MoS₂.
@@ -40,9 +44,10 @@ mode. Intrinsic deformation-potential parameters follow the parameterization
 associated with X. Li et al., *Intrinsic electrical transport properties of
 monolayer silicene and MoS₂ from first principles*, Physical Review B **87**,
 115418 (2013), [doi:10.1103/PhysRevB.87.115418](https://doi.org/10.1103/PhysRevB.87.115418).
-The exact fixed values are defined in `mrt.scattering`; they are not fitted during
-a run. Changing scalar material inputs does not turn this into a solver for a
-different semiconductor.
+The MoS₂ values are defined in [mos2.json](../src/mrt/data/mos2.json).
+The explicit K/Q interface uses the supplied material parameters and skips
+the uniaxial archive and its K-edge adjustment. A null screening group
+selects intrinsic scattering only.
 
 Carrier screening uses static polarization sampled at momentum angle zero, with
 separate K/Q grids and nearest-lower momentum lookup. The finite-thickness form

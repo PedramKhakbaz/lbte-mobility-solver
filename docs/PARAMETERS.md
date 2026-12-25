@@ -1,5 +1,8 @@
 # Simulation parameters
 
+This table covers the MoS₂ single-file configuration for `solve` and `sweep`.
+For `run`, see [material and state files](MATERIALS.md).
+
 All fields below are accepted by `SolverConfig` and by a JSON configuration.
 `mos2-mrt init` writes the complete default set. Parameters are case-sensitive.
 

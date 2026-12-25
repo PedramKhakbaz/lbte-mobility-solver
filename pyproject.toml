@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mos2-mrt"
-version = "0.2.0"
-description = "MRT-LBTE Mobility Solver: low-field electron mobility and sheet transport in monolayer MoS2"
+version = "0.3.0.dev0"
+description = "Low-field mobility and sheet transport in 2D semiconductors with material-specific inputs"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{name = "Pedram Khakbaz", email = "pedram.khakbaz@tuwien.at"}]
 maintainers = [{name = "Pedram Khakbaz", email = "pedram.khakbaz@tuwien.at"}]
-keywords = ["MoS2", "mobility", "LBTE", "Boltzmann", "semiconductor", "transport"]
+keywords = ["2D materials", "TMDC", "MoS2", "mobility", "LBTE", "Boltzmann", "semiconductor", "transport"]
 dependencies = ["numpy>=1.23", "scipy>=1.10", "threadpoolctl>=3"]
 
 [project.urls]

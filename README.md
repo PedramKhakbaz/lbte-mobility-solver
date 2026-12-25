@@ -1,333 +1,108 @@
 # MRT-LBTE Mobility Solver
 
-A Python package for low-field electron mobility and sheet resistance in
-monolayer MoS₂. The solver combines intrinsic phonon, charged-impurity and remote
-surface-phonon scattering in a coupled linearized Boltzmann equation. It returns
-armchair and zigzag transport coefficients, valley populations and numerical
-diagnostics.
+Calculate low-field carrier mobility and sheet resistance in two-dimensional
+semiconductors. Supply a material file with the band and scattering parameters
+and a state file with the temperature, carrier density or Fermi level and,
+where applicable, the dielectric environment.
 
-MRT denotes momentum relaxation time; LBTE denotes the linearized Boltzmann
-transport equation. The current parameterization and numerical benchmarks are
-**MoS₂-specific**. The repository is
-[`lbte-mobility-solver`](https://github.com/PedramKhakbaz/lbte-mobility-solver);
-the Python distribution and command remain `mos2-mrt`, and the import is `mrt`.
+The momentum relaxation time (MRT) formulation solves the linearized Boltzmann
+transport equation (LBTE) for coupled K and Q electron valleys. A separate
+analytical model covers rotated parabolic valleys in the elastic acoustic limit.
 
-**Author:** Pedram Khakbaz\
-**Affiliation:** University of Udine, Italy\
-**Contact:** [pedram.khakbaz@tuwien.at](mailto:pedram.khakbaz@tuwien.at)
+| Model | Use it for | Examples and evidence |
+| --- | --- | --- |
+| `hexagonal-kq` | Two K and six Q electron pockets, intrinsic phonons and optional screened impurity and remote-mode scattering | [MoS₂ reference](docs/VALIDATION.md) with 40 numerical cases. [MoSe₂, WS₂ and WSe₂ examples](docs/TMDC_EXAMPLES.md) with intrinsic phonons only |
+| `elliptic-acoustic` | Any number of parabolic electron or hole pockets, with a separate mass tensor and orientation per group | [Synthetic hole valleys](examples/materials/rotated-valleys.json) with analytical and symmetry tests |
 
-The research underlying this package was carried out during the author's PhD at
-the University of Udine. Citation information is available in [CITATION.cff](CITATION.cff).
+## Install and run
 
-## Scientific scope
-
-The calculation proceeds from multivalley bands through scattering transition
-rates and the coupled LBTE/MRT response to directional mobility and sheet
-resistance. It is intended for uncovered, channel-like monolayer MoS₂.
-
-| Component | Implemented treatment |
-| --- | --- |
-| K and Q valleys | Nonparabolic effective masses; anisotropic Q dispersion; spin and valley statistics |
-| Intrinsic phonons | Intravalley acoustic/optical and intervalley phonon scattering |
-| Charged impurities | Static carrier screening and finite-thickness electrostatic form factors |
-| Remote surface phonons | One upper coupled branch or one specified surface energy |
-| Strain | Dataset extrema and orientations; fixed masses and shared Q grid; only unstrained case 26 is benchmarked |
-| Neutral defects | Not implemented |
-| Strain-fluctuation scattering | Not implemented |
-
-This is a low-field semiclassical transport solver. It does not calculate
-high-field Monte Carlo trajectories, self-consistent transistor electrostatics,
-NEGF transport or contact resistance. Strongly metal-hybridized material requires
-a separately justified band and scattering model; changing carrier density alone
-does not establish applicability to that state.
-
-## Installation
-
-Requirements: **Python 3.10 or newer**, **NumPy ≥ 1.23**, **SciPy ≥ 1.10**, and
-**threadpoolctl ≥ 3**. The band datasets and numerical benchmarks are included in
-the package. No external solver, license server, repository-specific tooling,
-or network connection is needed at runtime.
-
-Extract the source archive, open a terminal in the extracted directory, and
-create a virtual environment:
+Use Python 3.10 or later. From the repository root, install in a virtual
+environment. On Windows, activate with `.venv\Scripts\Activate.ps1`.
 
 ```bash
 python -m venv .venv
-```
-
-Activate it on Linux or macOS:
-
-```bash
 source .venv/bin/activate
-```
-
-On Windows PowerShell:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Install the package and its dependencies:
-
-```bash
 python -m pip install .
-python -m mrt --version
+mrt-lbte --version
 ```
 
-Alternatively, install the release wheel:
+Reproduce the MoS₂ example with vacuum above the layer and SiO₂ below it.
 
 ```bash
-python -m pip install mos2_mrt-0.2.0-py3-none-any.whl
+mrt-lbte material-template --output results/mos2.json
+mrt-lbte check-material results/mos2.json
+mrt-lbte run --material results/mos2.json --state examples/states/sio2.json --output results/sio2.json
 ```
 
-All commands below can use `python -m mrt` in place of `mos2-mrt`. This is useful
-when the environment's command directory is not on `PATH`. The installed solver
-can run from any working directory; data paths are resolved within the package.
+At 300 K, a Fermi level of +12.1 meV and 10¹² cm⁻² charged impurities,
+the reference grid gives an armchair mobility of **64.2554 cm²/(V s)**
+and a mobile sheet density of **1.02705 × 10¹³ cm⁻²**. The result file
+contains both inputs, their hashes, the populations, transport coefficients
+and diagnostics. Use a fresh output path for each run.
 
-For a machine without internet access, download the wheel and its dependencies
-on a connected machine with a compatible Python version, operating system and
-architecture:
+Try a second compound at a fixed mobile density of 10¹² cm⁻².
 
 ```bash
-python -m pip download --dest wheelhouse mos2_mrt-0.2.0-py3-none-any.whl
+mrt-lbte run --material examples/materials/ws2.json --state examples/states/intrinsic.json --output results/ws2.json
 ```
 
-Transfer `wheelhouse` to the destination machine and install there:
+These examples have different environments and carrier controls. For a
+material comparison, use the same physical conditions and check the grid
+for each compound.
 
-```bash
-python -m pip install --no-index --find-links wheelhouse mos2-mrt==0.2.0
-```
+## Add a material
 
-## First calculation
-
-```bash
-mos2-mrt solve --dielectric SiO2 --output results/sio2.json --csv-output results/sio2.csv
-```
-
-This uses vacuum above the sheet, SiO₂ below it, 300 K, a Fermi level of
-0.0121 eV, and a charged-impurity density of 10¹² cm⁻². At the default grid the
-reference mobility is approximately **64.2554335675 cm²/(V s)** and the mobile
-sheet density is **1.02704970423 × 10¹³ cm⁻²**.
-
-Output directories are created as needed. Existing files are never overwritten;
-choose a new output name for each calculation. Importing `mrt` does not run a
-simulation or write files. A run uses one BLAS thread by default; use `--threads`
-to change the limit.
-
-Without `--dielectric`, the default lower dielectric is **SrTiO₃**, with
-parameters `[300, 6.29, 11.96]`. Use `--dielectric SiO2` explicitly for SiO₂.
-
-## Set density, temperature and environment
-
-To prescribe the mobile electron sheet density instead of the Fermi level:
-
-```bash
-mos2-mrt solve --density-cm2 3e12 --temperature 300 --dielectric SiO2 --impurities-cm2 1e12 --output results/density_3e12.json
-```
-
-The solver finds the Fermi level from the discrete carrier-density sum and
-reports both the achieved density and resolved Fermi level. Mobile density and
-charged-impurity density are independent inputs. Changing one does not change
-the other.
-
-To prescribe a Fermi level, including a negative value:
-
-```bash
-mos2-mrt solve --fermi-eV=-0.025 --temperature 350 --dielectric hBN --output results/hbn_350K.json
-```
-
-Fermi levels are measured relative to the model's minimum conduction-band edge.
-They are not absolute electrostatic potentials. The temperature changes carrier
-occupations and phonon populations; dielectric presets and material parameters
-are held fixed unless supplied separately.
-
-List available dielectric presets and their units:
-
-```bash
-mos2-mrt dielectrics
-```
-
-## Editable configuration
-
-Generate a complete input file without running a calculation:
-
-```bash
-mos2-mrt init --dielectric SiO2 --output my_config.json
-```
-
-Edit the JSON file with any text editor, then run:
-
-```bash
-mos2-mrt solve --config my_config.json --output results/my_run.json
-```
-
-A minimal density-driven configuration is:
-
-```json
-{
-  "temperature_K": 300.0,
-  "target_density_cm2": 3e12,
-  "impurity_density_cm2": 1e12,
-  "top_dielectric": "vacuum",
-  "bottom_dielectric": "SiO2",
-  "label": "SiO2_density_3e12"
-}
-```
-
-Unspecified parameters use defaults. Dielectrics accept a preset name or a
-three-number array `[eps_static, eps_intermediate, TO_energy_meV]`, for example
-`[3.9, 2.5, 55.6]`. Permittivities are relative and dimensionless. Supply the
-transverse-optical energy, not a surface-mode energy, for `coupled_upper`.
-
-Command-line values override the configuration. A non-null `target_density_cm2`
-takes precedence over `fermi_eV` in JSON; `--fermi-eV` explicitly clears a target
-density. The two carrier controls cannot be passed together on the command line.
-Unknown keys, nonfinite values and invalid parameter combinations are rejected.
-
-See the [complete parameter reference](docs/PARAMETERS.md) for all inputs,
-including custom dielectrics, grid controls, strain indices and material values.
-Examples are in [examples/](examples/).
-
-## Python API
+Follow [the input guide](docs/MATERIALS.md) to choose a model, enter units
+and count valley copies. A new material that fits either model requires
+only a JSON file. The same calculation is available from Python.
 
 ```python
-from mrt import SolverConfig, solve
-from mrt.io import write_json, write_csv
+from mrt import run_material
+from mrt.io import read_json
 
-config = SolverConfig(
-    temperature_K=300.0,
-    target_density_cm2=3e12,
-    bottom_dielectric="SiO2",
-    impurity_density_cm2=1e12,
-)
-result = solve(config, threads=1)
-
+material = read_json("examples/materials/ws2.json")
+state = {"temperature_K": 300, "target_density_cm2": 1e12}
+result = run_material(material, state)
 print(result["sheet_transport"]["armchair"]["mobility_cm2_V_s"])
-print(result["sheet_transport"]["armchair"]["resistance_ohm_square"])
-print(result["diagnostics"]["resolved_fermi_eV"])
-write_json("result.json", result)
-write_csv("result.csv", [result])
 ```
 
-`SolverConfig` is immutable. Use `dataclasses.replace(config, temperature_K=350)`
-to create a modified case. `solve()` returns an ordinary dictionary and performs
-no output writes. [examples/parameter_sweep.py](examples/parameter_sweep.py)
-shows how to run a serial density/temperature study with separate result files.
+The Python distribution remains `mos2-mrt`. The `mos2-mrt` and `mrt-lbte`
+commands share the same interface, also available via `python -m mrt`.
+Existing `solve`, `sweep`, `SolverConfig` and `solve()` calls use the
+[MoS₂ configuration](docs/MOS2.md). Use `run` for separate material and state files.
 
-For a serial dielectric sweep at fixed mobile density:
-
-```bash
-mos2-mrt sweep --density-cm2 3e12 --temperature 300 --dielectrics SiO2 hBN AlN --output-dir results/dielectrics
-```
-
-The command writes one JSON file per dielectric and a combined CSV. If a run
-fails, completed case files remain available; the command reports the error.
-
-## Results and units
-
-| Result | Location in the result dictionary | Unit |
-| --- | --- | --- |
-| Total mobile density | `meta.n0` | cm⁻² |
-| Valley populations | `meta.n0K`, `meta.n0QA`, `meta.n0QB` | cm⁻² |
-| Resolved Fermi level | `diagnostics.resolved_fermi_eV` | eV |
-| Directional mobility | `sheet_transport.<direction>.mobility_cm2_V_s` | cm²/(V s) |
-| Sheet conductivity | `sheet_transport.<direction>.conductivity_S` | S |
-| Sheet resistance | `sheet_transport.<direction>.resistance_ohm_square` | Ω/□ |
-| Mean-free-path proxy | `<direction>.lambda_eff` | m |
-| Partial injection velocity | `<direction>.v_inj_ch` | m/s |
-
-Here `<direction>` is `armchair` or `zigzag`. Spin and valley multiplicities are
-already included. Sheet conductivity is `q * n2D * mobility`; the cm-based density
-and mobility units cancel. Sheet resistance is its reciprocal. Do not multiply
-by layer thickness or by another degeneracy factor.
-
-Each result contains the inputs, units, source/data hashes, dependency versions,
-linear-system residuals, energy-ceiling occupations and model limitations.
-Undefined injection velocities are `null` in JSON. Optional MAT-format output is
-available with `--mat-output result.mat`; undefined values are NaN in that format.
-
-The `bridge` command evaluates mean-free-path-based transmission and ballisticity
-proxies at specified lengths:
+## Reproduce the checks
 
 ```bash
-mos2-mrt bridge results/sio2.json --lengths-nm 10 20 50 --output results/proxies.json
-```
-
-These proxies do not constitute quantum transmission calculations or contact
-resistances.
-
-## Model scope and numerical checks
-
-The model describes low-field, in-plane transport in monolayer MoS₂ with fixed
-nonparabolic effective masses, static carrier screening and a single remote
-surface mode. It does not solve electrostatics, metal-contact injection,
-high-field transport or temperature-dependent dielectric response.
-
-Read [the physical model](docs/PHYSICS.md) before using new parameter regimes.
-In particular, a polar material above and below the sheet requires more physics
-than the one-branch remote-mode model includes. Nondefault strain cases retain
-fixed masses and a shared Q grid. A valid input is not evidence that the
-approximation is accurate in that regime.
-
-For a new density or temperature, examine
-`diagnostics.occupation_at_energy_ceiling` and check mobility against energy-window,
-energy-spacing and angular refinement. An edge occupation above 10⁻³ produces a
-result note; this is a truncation indicator, not an error estimate or convergence
-criterion. A low linear residual alone does not establish physical convergence.
-
-Run a quick installed-package regression or the full bundled benchmark suite:
-
-```bash
-mos2-mrt validate --suite sio2 --output checks/sio2.json
-mos2-mrt validate --suite all --output checks/all.json
-```
-
-The full suite comprises **40 cases and 960 comparisons** at 300 K and one
-Fermi level, covering different dielectric and impurity parameters. It is a
-numerical regression suite, not a density/temperature convergence study.
-
-## Development and project structure
-
-```bash
-python -m pip install -e ".[dev]"
 python -m unittest discover -s tests -v
-python -m build
+mrt-lbte validate --suite all --output checks/mos2.json
+python examples/replay_mos2.py
 ```
 
-The unit tests use the standard library's `unittest`; they require only the
-runtime dependencies. Build tools and formatting tools are optional development
-dependencies. CI is configured for Linux, macOS and Windows. Local verification
-and available benchmark evidence are described in [VALIDATION.md](docs/VALIDATION.md).
+The two MoS₂ runs check the original and material-file interfaces against
+the same 960 reference values. The [validation notes](docs/VALIDATION.md)
+describe the independent analytical tests and their limits.
 
-| Module | Responsibility |
-| --- | --- |
-| `config` | Parameters, presets and input validation |
-| `bands`, `datasets` | Bundled band data and momentum/energy grids |
-| `statistics` | Carrier populations and density-to-Fermi inversion |
-| `screening` | Static polarization and form factors |
-| `scattering` | Intrinsic, impurity and remote-phonon kernels |
-| `transport` | Sparse collision operator and coupled linear solve |
-| `metrics` | Mobility, sheet quantities and auxiliary proxies |
-| `solver` | Public in-memory calculation API |
-| `io`, `cli`, `validation` | Exports, command-line workflows and benchmarks |
+The calculations describe in-plane transport. They exclude contact resistance,
+high-field transport and self-consistent device electrostatics. For a different
+valley structure with inelastic intervalley scattering, the collision operator
+must include the appropriate transitions. Changing the material name cannot
+supply those processes.
 
-The source archive includes the modules, datasets, documentation, examples,
-tests and CI workflow. The wheel includes the runtime modules and datasets.
+## Documentation
 
-Additional documentation:
+- [Material and state files](docs/MATERIALS.md) and [TMDC input sources](docs/TMDC_EXAMPLES.md)
+- [MoS₂ calculations, sweeps and exports](docs/MOS2.md) and [parameters](docs/PARAMETERS.md)
+- [Physical assumptions](docs/PHYSICS.md), [numerical method](docs/NUMERICAL_METHOD.md) and [units](docs/UNITS_AND_CONVENTIONS.md)
+- [Data provenance](docs/DATA_AND_REPRODUCIBILITY.md) and [numerical checks](docs/VALIDATION.md)
+- [Contributing](CONTRIBUTING.md), [release procedure](docs/RELEASING.md) and [changes](CHANGELOG.md)
 
-- [Numerical method and valley assembly](docs/NUMERICAL_METHOD.md)
-- [Units and conventions](docs/UNITS_AND_CONVENTIONS.md)
-- [Datasets and reproducibility](docs/DATA_AND_REPRODUCIBILITY.md)
-- [Contribution guidelines](CONTRIBUTING.md)
-- [Release procedure](docs/RELEASING.md) and [changelog](CHANGELOG.md)
+## Citation and permissions
 
-## Citation and license status
+Developed and maintained by [Pedram Khakbaz](AUTHORS.md). The underlying
+research was carried out at the University of Udine. Cite the software
+using [CITATION.cff](CITATION.cff), identify the commit or release and
+cite the parameter sources used in the calculation.
 
-Use [CITATION.cff](CITATION.cff) to cite the software, specifying the version or
-commit and the configuration used. A software DOI has not been assigned.
-
-No open-source license has been assigned. Contact the author regarding use or
-redistribution permissions; see [NOTICE.md](NOTICE.md). Publication of a release
-and any change of licensing or repository visibility are separate maintainer
-decisions.
+No open-source license has been assigned to the code or bundled data.
+See [NOTICE.md](NOTICE.md) for permissions and contact information.
