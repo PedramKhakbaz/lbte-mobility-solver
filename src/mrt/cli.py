@@ -108,6 +108,26 @@ def _check_outputs(*paths):
             raise ValueError(f"Output parent is not a directory: {parent}")
 
 
+def _print_material_result(result):
+    """Report sheet coefficients in the basis used by the selected model."""
+    material = result["material"]
+    meta = result["meta"]
+    print(
+        f"{material['id']}  {material['carrier']} density = {meta['n0']:.6g} cm^-2"
+        f"  T = {meta['T_K']:g} K"
+    )
+    if "sheet_tensor" in result:
+        print("Mobility tensor [cm^2/(V s)] in the x, y basis")
+        for row in result["sheet_tensor"]["mobility_cm2_V_s"]:
+            print(f"  {row[0]:12.6g}  {row[1]:12.6g}")
+    else:
+        for direction, data in result["sheet_transport"].items():
+            print(
+                f"{direction:8}  mobility = {data['mobility_cm2_V_s']:.6g} cm^2/(V s)"
+                f"  sheet resistance = {data['resistance_ohm_square']:.6g} ohm/sq"
+            )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="mrt-lbte", description="Low-field mobility and sheet transport"
@@ -123,9 +143,15 @@ def main(argv=None):
     inspect = sub.add_parser("check-material", help="Check material input without solving")
     inspect.add_argument("material", type=Path)
     explicit = sub.add_parser("run", help="Run separate material and state JSON files")
-    explicit.add_argument("--material", type=Path, required=True)
-    explicit.add_argument("--state", type=Path, required=True)
-    explicit.add_argument("--output", type=Path, required=True)
+    explicit.add_argument(
+        "--material", type=Path, required=True, help="material parameters (JSON)"
+    )
+    explicit.add_argument(
+        "--state", type=Path, required=True, help="temperature, carriers and environment (JSON)"
+    )
+    explicit.add_argument(
+        "--output", type=Path, required=True, help="new file for the full result (JSON)"
+    )
     explicit.add_argument("--threads", type=_positive_integer, default=1)
     init = sub.add_parser(
         "init",
@@ -178,6 +204,7 @@ def main(argv=None):
                 read_json(args.material), read_json(args.state), threads=args.threads
             )
             write_json(args.output, result)
+            _print_material_result(result)
             print(f"Wrote {args.output}")
         elif args.command == "init":
             config = SolverConfig(bottom_dielectric=args.dielectric)
