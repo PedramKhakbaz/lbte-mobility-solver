@@ -1,3 +1,4 @@
+include LICENSE LICENSES/CC-BY-4.0.txt
 include README.md AUTHORS.md CITATION.cff NOTICE.md CHANGELOG.md CONTRIBUTING.md
 include requirements.txt .gitignore .gitattributes
 recursive-include docs *.md

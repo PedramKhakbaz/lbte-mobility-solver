@@ -14,15 +14,10 @@ arrays and load with `allow_pickle=False`.
 | `benchmarks.json` | Forty fixed numerical inputs and expected values. Validation reads these records without altering them. |
 | `datasets.json` | Resource descriptions and SHA-256 integrity hashes |
 
-The biaxial archive has no explicit per-row compound and strain labels.
-Keep the original ordering. Before defining a material from a row, recover
-the generating calculation or an authoritative index that gives the row
-number and indexing convention, compound, phase, layer count, strain tensor,
-band-edge reference, valley ordering, units and fit provenance. Check an
-independent unstrained case and the continuity of adjacent strain points.
-Band fits alone do not supply the phonon energies, scattering couplings or
-environmental response. The [literature examples](TMDC_EXAMPLES.md) are
-independent inputs.
+The biaxial archive contains extrema and mass fits, without an explicit
+mapping between row number, compound and strain. The transport model uses
+none of these rows. The [other TMDC inputs](TMDC_EXAMPLES.md) are derived
+independently from published parameters.
 
 ## Preserve a calculation
 
@@ -48,6 +43,5 @@ Keep the result JSON together with the software commit, Python environment,
 input source citations and parameter derivation. Store generated files
 outside the tracked source tree.
 
-Source hashes identify the implementation. They cannot establish fit
-accuracy, convergence or permission to redistribute inputs. See
-[validation](VALIDATION.md) and [license status](../NOTICE.md).
+See [numerical verification](VALIDATION.md) for the scope of each check
+and [copyright and reuse](../NOTICE.md) for data attribution.

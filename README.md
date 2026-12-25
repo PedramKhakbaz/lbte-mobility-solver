@@ -104,5 +104,6 @@ research was carried out at the University of Udine. Cite the software
 using [CITATION.cff](CITATION.cff), identify the commit or release and
 cite the parameter sources used in the calculation.
 
-No open-source license has been assigned to the code or bundled data.
-See [NOTICE.md](NOTICE.md) for permissions and contact information.
+The software uses the [MIT License](LICENSE). Original data are available
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+See [NOTICE.md](NOTICE.md) for attribution and scope.
