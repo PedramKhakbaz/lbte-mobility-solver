@@ -1,36 +1,47 @@
-# Datasets and reproducibility
+# Data and reproducibility
 
-The installed package loads its data with `importlib.resources`. No external
-working directory or precomputed scattering matrix is required.
+## Bundled resources
 
-| Resource | Role |
+The installed package locates its resources through `importlib.resources`.
+The NPZ files contain numeric values and an explicit schema for structured
+arrays and load with `allow_pickle=False`.
+
+| Resource in `src/mrt/data` | Role |
 | --- | --- |
-| `mrt/data/Uniaxial.npz` | Active band extrema and valley orientations; case 26 is the unstrained reference |
-| `mrt/data/Biaxial.npz` | Auxiliary structured dataset; not an active transport model |
-| `mrt/data/benchmarks.json` | Forty fixed numerical cases with explicit configurations and expected values |
-| `mrt/data/datasets.json` | Resource descriptions and SHA-256 integrity hashes |
+| `mos2.json` | Case 26 K/Q bands, sheet parameters, phonon energies and named deformation potentials. Also supplies defaults for the MoS₂ interface. |
+| `Uniaxial.npz` | Band extrema and orientations for the original `solve` command. The active index range is 1–102. Only case 26 is benchmarked. |
+| `Biaxial.npz` | 204 auxiliary records of extrema and mass fits. No transport command selects a record from this file. |
+| `benchmarks.json` | Forty fixed numerical inputs and expected values. Validation reads these records without altering them. |
+| `datasets.json` | Resource descriptions and SHA-256 integrity hashes |
 
-The NPZ resources store numeric arrays and an explicit schema for structured
-values. They load with `allow_pickle=False`. Benchmark values are immutable
-regression inputs; they are not overwritten by validation commands.
+The biaxial archive contains extrema and mass fits, without an explicit
+mapping between row number, compound and strain. The transport model uses
+none of these rows. The [other TMDC inputs](TMDC_EXAMPLES.md) are derived
+independently from published parameters.
 
-Each calculation records the effective configuration, resolved Fermi level,
-density, units, source hashes, active band-data hash, benchmark-resource hash,
-package and dependency versions, and numerical diagnostics. Keep the full JSON
-result with any exported CSV or figure. A package version or repository commit
-alone does not specify the input density, dielectric parameters or grid.
+## Preserve a calculation
 
-For reproducibility, record the exact software commit or release archive and
-Python environment alongside the result. Hashes bind bytes; they do not establish
-the physical accuracy of a material parameterization, grid convergence, or rights
-to redistribute data.
+The original `solve` interface records the resolved configuration, source
+hashes, the uniaxial resource, MoS₂ parameter and benchmark hashes.
+The explicit `run` interface records the full `material` and `state`
+objects and a SHA-256 digest of each. It uses no band archive. Recompute
+an input digest in Python with
 
-The supplied suite checks numerical regression at its stated configurations.
-No separately reproduced experimental, thesis or Monte Carlo benchmark is
-bundled. Such comparisons require the reference data, units, physical regime,
-model assumptions and independently defined acceptance criteria before they can
-support a validation claim. Published model-parameter sources are cited in
-[PHYSICS.md](PHYSICS.md); parameter citations are not themselves validation runs.
+```python
+import hashlib
+import json
 
-See [VALIDATION.md](VALIDATION.md) for the tested scope and
-[NOTICE.md](../NOTICE.md) for license status.
+def digest(data):
+    text = json.dumps(data, sort_keys=True, allow_nan=False, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+```
+
+This definition ignores key order and input whitespace. Numeric representations
+such as `1` and `1.0` may produce different digests. Both interfaces record the
+package, NumPy and SciPy versions, model limits and numerical outputs.
+Keep the result JSON together with the software commit, Python environment,
+input source citations and parameter derivation. Store generated files
+outside the tracked source tree.
+
+See [numerical verification](VALIDATION.md) for the scope of each check
+and [copyright and reuse](../NOTICE.md) for data attribution.

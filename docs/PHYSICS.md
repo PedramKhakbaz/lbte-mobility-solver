@@ -1,5 +1,9 @@
 # Physical model and numerical representation
 
+This chapter describes the MoS₂ reference and the coupled K/Q model.
+See [material inputs](MATERIALS.md) for user-defined bands, intrinsic-only
+runs and the separate parabolic acoustic model.
+
 ## Observable and regime
 
 The solver predicts low-field, in-plane electron mobility in monolayer MoS₂.
@@ -40,9 +44,10 @@ mode. Intrinsic deformation-potential parameters follow the parameterization
 associated with X. Li et al., *Intrinsic electrical transport properties of
 monolayer silicene and MoS₂ from first principles*, Physical Review B **87**,
 115418 (2013), [doi:10.1103/PhysRevB.87.115418](https://doi.org/10.1103/PhysRevB.87.115418).
-The exact fixed values are defined in `mrt.scattering`; they are not fitted during
-a run. Changing scalar material inputs does not turn this into a solver for a
-different semiconductor.
+The MoS₂ values are defined in [mos2.json](../src/mrt/data/mos2.json).
+The explicit K/Q interface uses the supplied material parameters and skips
+the uniaxial archive and its K-edge adjustment. A null screening group
+selects intrinsic scattering only.
 
 Carrier screening uses static polarization sampled at momentum angle zero, with
 separate K/Q grids and nearest-lower momentum lookup. The finite-thickness form
@@ -55,10 +60,21 @@ include a complete two-polar-dielectric spectrum.
 
 ## Transport solve
 
-All scattering contributions are assembled before solving the coupled linearized
-Boltzmann equation. Individual mobilities are not combined using Matthiessen's
-rule. The discrete operator includes Fermi occupation and vacancy factors and
-final-state phase-space weights.
+Equation 3.23 in Section 3.2 of [Khakbaz's doctoral thesis](https://air.uniud.it/handle/11390/1224190)
+expresses the response to a field along direction $d$ as
+
+$$
+\left(\sum_s M_s\right)g_d = G_d .
+$$
+
+Each $M_s$ describes one scattering mechanism. The code combines the
+transition kernels before assembling the collision operator, with the
+same equilibrium occupations and final-state weights for each mechanism.
+The unknown $g_d$ describes the common response of the coupled valleys.
+[The discrete equations](NUMERICAL_METHOD.md#coupled-collision-operator)
+give the phase-space factors and the normalization of the driving term.
+This treatment retains transitions between valleys and between energies
+that would be absent from an average of scalar mobilities.
 
 The sparse reduced systems are solved by SciPy's SuperLU interface. A uniform
 rescaling controls numerical magnitude without changing the equations. Selected

@@ -181,5 +181,42 @@ class CommandLine(unittest.TestCase):
             solve.assert_not_called()
 
 
+class MaterialOutput(unittest.TestCase):
+    def run_example(self, material, work):
+        root = Path(__file__).resolve().parents[1] / "examples"
+        state = read_json(root / "states/intrinsic.json")
+        if material == "ws2":
+            state.update(energy_points=100, angles=8)
+        state_file = Path(work) / "state.json"
+        state_file.write_text(json.dumps(state), encoding="utf-8")
+        output = Path(work) / "result.json"
+        stream = io.StringIO()
+        with redirect_stdout(stream):
+            status = main([
+                "run", "--material", str(root / f"materials/{material}.json"),
+                "--state", str(state_file), "--output", str(output),
+            ])
+        self.assertEqual(status, 0)
+        return stream.getvalue(), read_json(output)
+
+    def test_kq_summary_uses_both_sheet_directions(self):
+        with tempfile.TemporaryDirectory() as work:
+            text, result = self.run_example("ws2", work)
+        self.assertIn("WS2  electron density", text)
+        for direction, data in result["sheet_transport"].items():
+            self.assertIn(direction, text)
+            self.assertIn(f"{data['mobility_cm2_V_s']:.6g} cm^2/(V s)", text)
+            self.assertIn(f"{data['resistance_ohm_square']:.6g} ohm/sq", text)
+
+    def test_rotated_valleys_print_the_full_tensor(self):
+        with tempfile.TemporaryDirectory() as work:
+            text, result = self.run_example("rotated-valleys", work)
+        self.assertIn("hole density", text)
+        self.assertIn("x, y basis", text)
+        self.assertNotIn("armchair", text)
+        for row in result["sheet_tensor"]["mobility_cm2_V_s"]:
+            self.assertIn(f"{row[0]:12.6g}  {row[1]:12.6g}", text)
+
+
 if __name__ == "__main__":
     unittest.main()

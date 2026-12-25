@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "MoSe2",
+  "revision": "jin-2014-example-1",
+  "model": "hexagonal-kq",
+  "carrier": "electron",
+  "source": "Jin et al., arXiv:1406.4569v1, Tables I, II and IV. Illustrative parabolic DOS masses and intrinsic phonons only. See docs/TMDC_EXAMPLES.md.",
+  "layer": {
+    "lattice_m": 3.27e-10,
+    "mass_density_kg_m2": 4.55273087e-06,
+    "sound_velocity_m_s": 4100
+  },
+  "screening": null,
+  "bands": {
+    "K_mass_m0": 0.64,
+    "Q_mass_l_m0": 0.8,
+    "Q_mass_t_m0": 0.8,
+    "K_alpha_per_eV": 0,
+    "Q_alpha_per_eV": 0,
+    "Q_minus_K_eV": 0.028,
+    "Q_axes_rad": [
+      1.0471975511965976,
+      0,
+      0
+    ]
+  },
+  "phonon_meV": {
+    "Gamma_op": 34.333333,
+    "K_ac": 18.25,
+    "K_op": 32.833333,
+    "M_ac": 18.05,
+    "M_op": 33.666667,
+    "Q_ac": 15.1,
+    "Q_op": 33.666667
+  },
+  "D1_eV": {
+    "K": 3.4,
+    "Q": 3.1
+  },
+  "D0_eV_per_m": {
+    "KK_Gamma_op": 52000000000,
+    "KK_K_ac": 18000000000,
+    "KK_K_op": 21000000000,
+    "KQ_Q_ac": 91000000000,
+    "KQ_Q_op": 17000000000,
+    "KQ_M_ac": 45000000000,
+    "KQ_M_op": 53000000000,
+    "QQ_Gamma_op": 78000000000,
+    "QQ_Q_ac": 22000000000,
+    "QQ_Q_op": 43000000000,
+    "QQ_M_ac": 22000000000,
+    "QQ_M_op": 59000000000,
+    "QQ_K_ac": 41000000000,
+    "QQ_K_op": 47000000000,
+    "QK_Q_ac": 15000000000,
+    "QK_Q_op": 30000000000,
+    "QK_M_ac": 49000000000,
+    "QK_M_op": 83000000000
+  }
+}

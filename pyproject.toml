@@ -1,28 +1,32 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mos2-mrt"
-version = "0.2.0"
-description = "MRT-LBTE Mobility Solver: low-field electron mobility and sheet transport in monolayer MoS2"
+version = "0.3.0"
+description = "Low-field mobility and sheet transport in 2D semiconductors with material-specific inputs"
 readme = "README.md"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSES/CC-BY-4.0.txt", "NOTICE.md"]
 requires-python = ">=3.10"
 authors = [{name = "Pedram Khakbaz", email = "pedram.khakbaz@tuwien.at"}]
 maintainers = [{name = "Pedram Khakbaz", email = "pedram.khakbaz@tuwien.at"}]
-keywords = ["MoS2", "mobility", "LBTE", "Boltzmann", "semiconductor", "transport"]
+keywords = ["2D materials", "TMDC", "MoS2", "mobility", "LBTE", "Boltzmann", "semiconductor", "transport"]
 dependencies = ["numpy>=1.23", "scipy>=1.10", "threadpoolctl>=3"]
 
 [project.urls]
 Repository = "https://github.com/PedramKhakbaz/lbte-mobility-solver"
 Issues = "https://github.com/PedramKhakbaz/lbte-mobility-solver/issues"
 Documentation = "https://github.com/PedramKhakbaz/lbte-mobility-solver#readme"
+Changelog = "https://github.com/PedramKhakbaz/lbte-mobility-solver/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.6"]
 dev = ["build>=1", "black>=24"]
 
 [project.scripts]
+mrt-lbte = "mrt.cli:main"
 mos2-mrt = "mrt.cli:main"
 
 [tool.setuptools.packages.find]

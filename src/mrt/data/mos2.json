@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "MoS2",
+  "revision": "case-26-v1",
+  "model": "hexagonal-kq",
+  "carrier": "electron",
+  "source": "MRT-LBTE 0.2.0, unstrained case 26. Intrinsic scattering after Li et al., doi:10.1103/PhysRevB.87.115418. See docs/MATERIALS.md.",
+  "layer": {
+    "lattice_m": 3.11e-10,
+    "mass_density_kg_m2": 3.1e-6,
+    "sound_velocity_m_s": 6600.0
+  },
+  "screening": {
+    "thickness_m": 6.5e-10,
+    "relative_permittivity": 7.6
+  },
+  "bands": {
+    "K_mass_m0": 0.47,
+    "Q_mass_l_m0": 1.14,
+    "Q_mass_t_m0": 0.54,
+    "K_alpha_per_eV": 0.94,
+    "Q_alpha_per_eV": 1.16,
+    "Q_minus_K_eV": 0.160,
+    "Q_axes_rad": [1.052, -0.016475, 0.016479]
+  },
+  "phonon_meV": {
+    "Gamma_op": 49.5,
+    "K_ac": 26.1,
+    "K_op": 46.8,
+    "M_ac": 24.2,
+    "M_op": 47.5,
+    "Q_ac": 20.7,
+    "Q_op": 48.1
+  },
+  "D1_eV": {"K": 4.5, "Q": 2.8},
+  "D0_eV_per_m": {
+    "KK_Gamma_op": 5.8e10,
+    "KK_K_ac": 1.4e10,
+    "KK_K_op": 2.0e10,
+    "KQ_Q_ac": 9.3e9,
+    "KQ_Q_op": 1.9e10,
+    "KQ_M_ac": 4.4e10,
+    "KQ_M_op": 5.6e10,
+    "QQ_Gamma_op": 7.1e10,
+    "QQ_Q_ac": 2.1e10,
+    "QQ_Q_op": 4.8e10,
+    "QQ_M_ac": 2.0e10,
+    "QQ_M_op": 4.0e10,
+    "QQ_K_ac": 4.8e10,
+    "QQ_K_op": 6.5e10,
+    "QK_Q_ac": 1.5e10,
+    "QK_Q_op": 2.4e10,
+    "QK_M_ac": 4.4e10,
+    "QK_M_op": 6.6e10
+  }
+}

@@ -12,6 +12,7 @@ model from the current one.
 python -m pip install -e ".[dev]"
 python -m unittest discover -s tests -v
 mos2-mrt validate --suite all --output checks/regression.json
+python examples/replay_mos2.py
 python -m build
 ```
 
@@ -19,7 +20,7 @@ Use a new output path for a repeated run. The solver refuses to replace previous
 results. Keep generated results and build products out of commits; the bundled
 datasets and benchmark definitions are intentional versioned inputs.
 
-## Scientific change discipline
+## Changes to the physics or numerics
 
 - Keep software refactoring distinct from changes to physical equations,
   material parameters or numerical approximations.
@@ -37,13 +38,17 @@ For a justified numerical or physical change that alters a reference result,
 explain the mechanism, preserve the prior evidence, document the new reference
 source, and record the change in the changelog before replacing any benchmark.
 
+## Adding materials
+
+Choose a [supported model](docs/MATERIALS.md). Include a complete material
+file, a compatible state, source tables and conversions, a check of the
+units and population counts, and a small reproducible test. Document
+uncertain inputs and sensitivity to mesh and model parameters. Label
+illustrations separately from independently benchmarked material models.
+
 ## Review and history
 
-Use focused changes and descriptive commit titles, for example
-`docs: specify valley mobility normalization` or
-`test: check the analytic vacuum surface mode`. Describe the observable affected
-and the evidence used to validate the change. Do not construct fictitious
-intermediate commits for work that was not separately recorded.
-
-Release tags identify actual tested commits. Follow [the release procedure](docs/RELEASING.md)
-before publishing a snapshot or changing repository visibility.
+Work on a short-lived branch from `main`. Use a focused commit title such
+as `test: check the acoustic limit of the K/Q operator`. In the pull
+request, explain which observable changes and how it was checked. See
+[building a distribution](docs/RELEASING.md) for packaging checks.

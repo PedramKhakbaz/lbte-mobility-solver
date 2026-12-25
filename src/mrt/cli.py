@@ -8,7 +8,8 @@ import sys
 from .config import DIELECTRICS, SolverConfig
 from .io import read_json, write_json, write_mat, write_csv
 from .metrics import bridge
-from .solver import solve
+from .materials import mos2_reference, validate_material
+from .solver import run_material, solve
 from .validation import validate
 
 
@@ -107,9 +108,29 @@ def _check_outputs(*paths):
             raise ValueError(f"Output parent is not a directory: {parent}")
 
 
+def _print_material_result(result):
+    """Report sheet coefficients in the basis used by the selected model."""
+    material = result["material"]
+    meta = result["meta"]
+    print(
+        f"{material['id']}  {material['carrier']} density = {meta['n0']:.6g} cm^-2"
+        f"  T = {meta['T_K']:g} K"
+    )
+    if "sheet_tensor" in result:
+        print("Mobility tensor [cm^2/(V s)] in the x, y basis")
+        for row in result["sheet_tensor"]["mobility_cm2_V_s"]:
+            print(f"  {row[0]:12.6g}  {row[1]:12.6g}")
+    else:
+        for direction, data in result["sheet_transport"].items():
+            print(
+                f"{direction:8}  mobility = {data['mobility_cm2_V_s']:.6g} cm^2/(V s)"
+                f"  sheet resistance = {data['resistance_ohm_square']:.6g} ohm/sq"
+            )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        prog="mos2-mrt", description="Low-field MoS2 mobility and sheet transport"
+        prog="mrt-lbte", description="Low-field mobility and sheet transport"
     )
     from . import __version__
 
@@ -117,6 +138,21 @@ def main(argv=None):
         "--version", action="version", version=f"%(prog)s {__version__}"
     )
     sub = parser.add_subparsers(dest="command", required=True)
+    export = sub.add_parser("material-template", help="Export the MoS2 K/Q parameters")
+    export.add_argument("--output", type=Path, required=True)
+    inspect = sub.add_parser("check-material", help="Check material input without solving")
+    inspect.add_argument("material", type=Path)
+    explicit = sub.add_parser("run", help="Run separate material and state JSON files")
+    explicit.add_argument(
+        "--material", type=Path, required=True, help="material parameters (JSON)"
+    )
+    explicit.add_argument(
+        "--state", type=Path, required=True, help="temperature, carriers and environment (JSON)"
+    )
+    explicit.add_argument(
+        "--output", type=Path, required=True, help="new file for the full result (JSON)"
+    )
+    explicit.add_argument("--threads", type=_positive_integer, default=1)
     init = sub.add_parser(
         "init",
         help="Write an editable, complete JSON configuration without running a calculation",
@@ -156,7 +192,21 @@ def main(argv=None):
     post.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
-        if args.command == "init":
+        if args.command == "material-template":
+            write_json(args.output, mos2_reference())
+        elif args.command == "check-material":
+            material = read_json(args.material)
+            validate_material(material)
+            print(f"{material['id']} ({material['model']}): input structure checked")
+        elif args.command == "run":
+            _check_outputs(args.output)
+            result = run_material(
+                read_json(args.material), read_json(args.state), threads=args.threads
+            )
+            write_json(args.output, result)
+            _print_material_result(result)
+            print(f"Wrote {args.output}")
+        elif args.command == "init":
             config = SolverConfig(bottom_dielectric=args.dielectric)
             write_json(args.output, config.to_dict())
             print(
@@ -222,7 +272,7 @@ def main(argv=None):
                     "rows": bridge(read_json(args.input), args.lengths_nm),
                 },
             )
-    except (ValueError, RuntimeError, FloatingPointError, OSError) as error:
-        print(f"mos2-mrt: {error}", file=sys.stderr)
+    except (ValueError, RuntimeError, ArithmeticError, OSError) as error:
+        print(f"mrt-lbte: {error}", file=sys.stderr)
         return 2
     return 0
