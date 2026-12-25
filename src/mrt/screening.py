@@ -46,9 +46,11 @@ def polarization(grid, qgrid, config, ef_J):
                 + (k * np.sin(grid.theta)) ** 2 / grid.mass_t
             )
         )
-        E2 = grid.offset * dE + (-1 + np.sqrt(1 + 4 * grid.alpha * gamma)) / (
-            2 * grid.alpha
-        )
+        if grid.alpha == 0:
+            shifted = gamma
+        else:
+            shifted = (-1 + np.sqrt(1 + 4 * grid.alpha * gamma)) / (2 * grid.alpha)
+        E2 = grid.offset * dE + shifted
         f2 = occupation(E2, ef_J, config.temperature_K)
         difference = E2 - E1
         # Analytic removable limit is only used at exact degeneracy.

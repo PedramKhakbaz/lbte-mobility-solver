@@ -16,7 +16,17 @@ def write_json(path, value):
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    def unique_keys(items):
+        data = {}
+        for key, value in items:
+            if key in data:
+                raise ValueError(f"Duplicate JSON key: {key}")
+            data[key] = value
+        return data
+
+    return json.loads(
+        Path(path).read_text(encoding="utf-8"), object_pairs_hook=unique_keys
+    )
 
 
 def write_mat(path, result):

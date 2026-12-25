@@ -23,6 +23,7 @@ plot = ["matplotlib>=3.6"]
 dev = ["build>=1", "black>=24"]
 
 [project.scripts]
+mrt-lbte = "mrt.cli:main"
 mos2-mrt = "mrt.cli:main"
 
 [tool.setuptools.packages.find]

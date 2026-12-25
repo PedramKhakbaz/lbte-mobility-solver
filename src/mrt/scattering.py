@@ -37,8 +37,7 @@ def optical_kernel(dp, initial, final, phonon_J, config, emission=False):
     )
 
 
-def phonon_energy_blocks(bands, config):
-    material = mos2_reference()
+def phonon_energies(config, material):
     step = config.energy_step_eV * Q
     energy = {
         mode: np.floor(meV * 0.001 * Q / step) * step
@@ -46,6 +45,13 @@ def phonon_energy_blocks(bands, config):
     }
     if min(energy.values()) <= 0:
         raise ValueError("Energy step is too large to resolve intrinsic phonons")
+    return energy
+
+
+def phonon_energy_blocks(bands, config, material=None):
+    if material is None:
+        material = mos2_reference()
+    energy = phonon_energies(config, material)
     grids = {"K": bands.K.ne, "Q": bands.Q.ne}
 
     def acoustic(ne, dp):
@@ -185,14 +191,16 @@ def extrinsic_blocks(bands, config, screening):
     )
 
 
-def scattering_matrix(bands, config, screening):
-    kernels = phonon_energy_blocks(bands, config)
+def scattering_matrix(bands, config, screening, material=None):
+    kernels = phonon_energy_blocks(bands, config, material)
     angles = np.ones((config.angles, config.angles))
     kk, kq, qk, qq = [
         sparse.kron(angles, sparse.csr_matrix(k), format="csr") for k in kernels
     ]
-    extrak, extraq = extrinsic_blocks(bands, config, screening)
-    matrix = sparse.bmat([[kk + extrak, kq], [qk, qq + extraq]], format="csr")
+    if screening is not None:
+        extrak, extraq = extrinsic_blocks(bands, config, screening)
+        kk, qq = kk + extrak, qq + extraq
+    matrix = sparse.bmat([[kk, kq], [qk, qq]], format="csr")
     matrix.eliminate_zeros()
     if not np.all(np.isfinite(matrix.data)) or np.any(matrix.data < 0):
         raise FloatingPointError("Nonfinite or negative scattering matrix elements")
