@@ -72,6 +72,9 @@ def solve(config=None, *, threads=1):
         "band_npz_sha256": hashlib.sha256(
             files("mrt").joinpath("data/Uniaxial.npz").read_bytes()
         ).hexdigest(),
+        "mos2_parameters_sha256": hashlib.sha256(
+            files("mrt").joinpath("data/mos2.json").read_bytes()
+        ).hexdigest(),
         "constants": "Fixed model constants in mrt.constants",
         "benchmark_sha256": hashlib.sha256(
             files("mrt").joinpath("data/benchmarks.json").read_bytes()

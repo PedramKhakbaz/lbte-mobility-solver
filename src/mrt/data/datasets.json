@@ -12,6 +12,10 @@
     "benchmarks.json": {
       "description": "Forty fixed numerical regression cases at 300 K and one Fermi level.",
       "sha256": "0d68ef66c4ca5dc07d1a6563e273fbde7219683f219fe659bff068d48f7caf45"
+    },
+    "mos2.json": {
+      "description": "MoS2 K/Q parameters and named intrinsic scattering channels for case 26.",
+      "sha256": "b4b97fc290c1dc8dbd742d0fb8acb35bc649a071d7c64aa18c9eb43f10673001"
     }
   }
 }

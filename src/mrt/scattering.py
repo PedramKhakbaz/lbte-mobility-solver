@@ -7,33 +7,7 @@ import numpy as np
 from scipy import sparse
 from .constants import EPS0, HBAR, KB, Q
 from .screening import lookup
-
-# D1 in eV; D0 in eV/m. These numbers already include the cm->m conversion.
-DEFORMATION = np.array(
-    [
-        4.5,
-        5.8e10,
-        1.4e10,
-        2.0e10,
-        9.3e9,
-        1.9e10,
-        4.4e10,
-        5.6e10,
-        2.8,
-        7.1e10,
-        2.1e10,
-        4.8e10,
-        2.0e10,
-        4.0e10,
-        4.8e10,
-        6.5e10,
-        1.5e10,
-        2.4e10,
-        4.4e10,
-        6.6e10,
-    ]
-)
-PHONON_MEV = np.array([0, 49.5, 26.1, 46.8, 24.2, 47.5, 20.7, 48.1])
+from .materials import CHANNELS, mos2_reference
 
 
 def cell_area(config):
@@ -64,50 +38,42 @@ def optical_kernel(dp, initial, final, phonon_J, config, emission=False):
 
 
 def phonon_energy_blocks(bands, config):
-    dp = DEFORMATION * Q
+    material = mos2_reference()
     step = config.energy_step_eV * Q
-    energy = np.floor(PHONON_MEV * 0.001 * Q / step) * step
-    if np.any(energy[1:] <= 0):
+    energy = {
+        mode: np.floor(meV * 0.001 * Q / step) * step
+        for mode, meV in material["phonon_meV"].items()
+    }
+    if min(energy.values()) <= 0:
         raise ValueError("Energy step is too large to resolve intrinsic phonons")
-    k, q = bands.K.ne, bands.Q.ne
+    grids = {"K": bands.K.ne, "Q": bands.Q.ne}
 
-    def pair(initial, final, di, ei, mult=1):
-        return mult * (
-            optical_kernel(dp[di], initial, final, energy[ei], config)
-            + optical_kernel(dp[di], initial, final, energy[ei], config, True)
-        )
-
-    def acoustic(ne, di):
+    def acoustic(ne, dp):
         return (
             (2 * np.pi / HBAR)
             * 2
             * KB
             * config.temperature_K
             / (2 * config.mass_density_kg_m2 * cell_area(config))
-            * dp[di] ** 2
+            * dp**2
             / config.sound_velocity_m_s**2
             * energy_delta(ne, ne, 0)
         )
 
-    kk = acoustic(k, 0) + pair(k, k, 1, 1) + pair(k, k, 2, 2) + pair(k, k, 3, 3)
-    kq = (
-        pair(k, q, 4, 6, 3)
-        + pair(k, q, 5, 7, 3)
-        + pair(k, q, 6, 4, 3)
-        + pair(k, q, 7, 5, 3)
-    )
-    qk = pair(q, k, 16, 6) + pair(q, k, 17, 7) + pair(q, k, 18, 4) + pair(q, k, 19, 5)
-    qq = (
-        acoustic(q, 8)
-        + pair(q, q, 9, 1)
-        + pair(q, q, 10, 6, 2)
-        + pair(q, q, 11, 7, 2)
-        + pair(q, q, 12, 4, 2)
-        + pair(q, q, 13, 5, 2)
-        + pair(q, q, 14, 2)
-        + pair(q, q, 15, 3)
-    )
-    return tuple(HBAR / (2 * np.pi) * block for block in (kk, kq, qk, qq))
+    def block(pair):
+        initial, final = (grids[key] for key in pair)
+        total = 0.0
+        if pair[0] == pair[1]:
+            total = acoustic(initial, material["D1_eV"][pair[0]] * Q)
+        for mode, count in CHANNELS[pair]:
+            dp = material["D0_eV_per_m"][f"{pair}_{mode}"] * Q
+            args = (dp, initial, final, energy[mode], config)
+            total = total + count * (
+                optical_kernel(*args) + optical_kernel(*args, emission=True)
+            )
+        return HBAR / (2 * np.pi) * total
+
+    return tuple(block(pair) for pair in ("KK", "KQ", "QK", "QQ"))
 
 
 def coulomb_amplitude(momentum, config):

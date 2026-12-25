@@ -5,6 +5,10 @@ from difflib import get_close_matches
 import math
 from numbers import Real
 
+from .materials import mos2_reference
+
+_REFERENCE = mos2_reference()
+
 # Relative static/intermediate permittivities, transverse optical energy [meV].
 DIELECTRICS = {
     "vacuum": (1.0, 1.0, 0.0),
@@ -38,11 +42,11 @@ class SolverConfig:
     energy_points: int = 150  # K/Q screening requires equal resolutions.
     angles: int = 16
     strain_case: int = 26  # One-based dataset index; 26 is unstrained.
-    lattice_m: float = 3.11e-10
-    thickness_m: float = 6.5e-10  # Scattering form factor only, never Rsh conversion.
-    relative_permittivity: float = 7.6
-    mass_density_kg_m2: float = 3.1e-6
-    sound_velocity_m_s: float = 6.6e3
+    lattice_m: float = _REFERENCE["layer"]["lattice_m"]
+    thickness_m: float = _REFERENCE["screening"]["thickness_m"]
+    relative_permittivity: float = _REFERENCE["screening"]["relative_permittivity"]
+    mass_density_kg_m2: float = _REFERENCE["layer"]["mass_density_kg_m2"]
+    sound_velocity_m_s: float = _REFERENCE["layer"]["sound_velocity_m_s"]
     remote_model: str = "coupled_upper"
     remote_surface_energy_meV: float | None = (
         None  # Explicit surface_energy convention.

@@ -6,6 +6,7 @@ import numpy as np
 
 from .constants import HBAR, M0, Q
 from .datasets import decode_arrays
+from .materials import mos2_reference
 
 
 def load_dataset(name="Uniaxial"):
@@ -95,15 +96,20 @@ def build_bands(config):
         )
         * Q
     )
+    params = mos2_reference()["bands"]
     minimum = min(edges)
     # Use a common Q branch, including for strain-dependent extrema.
     qmin = min(edges[1:])
     offsets = np.floor(
         (np.array([edges[0], qmin]) - minimum) / (config.energy_step_eV * Q)
     ).astype(int)
+    mk = params["K_mass_m0"] * M0
     return BandModel(
-        _grid(config, offsets[0], 0.47 * M0, 0.47 * M0, 0.94 / Q),
-        _grid(config, offsets[1], 1.14 * M0, 0.54 * M0, 1.16 / Q),
+        _grid(config, offsets[0], mk, mk, params["K_alpha_per_eV"] / Q),
+        _grid(
+            config, offsets[1], params["Q_mass_l_m0"] * M0,
+            params["Q_mass_t_m0"] * M0, params["Q_alpha_per_eV"] / Q,
+        ),
         scalar("thetaQ"),
         scalar("thetaQB1"),
         scalar("thetaQB2"),
