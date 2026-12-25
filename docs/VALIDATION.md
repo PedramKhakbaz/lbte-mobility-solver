@@ -28,7 +28,7 @@ records. Identical states are computed once. The two paths share the
 transport kernel, so agreement tests the input conversion and stability
 of the implementation.
 
-The development checks on Linux with Python 3.12.16, NumPy 2.3.5 and
+The 0.3.0 checks on Linux with Python 3.12.16, NumPy 2.3.5 and
 SciPy 1.17.0 passed 960 comparisons through each interface. The original
 interface reproduced all 960 values from the 0.2.0 calculation in the same
 environment. The largest relative mobility difference from the stored

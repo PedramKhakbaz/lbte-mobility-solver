@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
+- Print density, temperature and directional sheet transport or the full
+  in-plane mobility tensor when running a material file.
+- Add a reproducible eight-substrate MoS₂ comparison with CSV and figure export.
+- Apply the MIT License to software and CC BY 4.0 to original data.
 - Add `mrt-lbte run` and `mrt.run_material` with separate material and state
   inputs. Keep the existing MoS₂ commands, Python API and reference records.
 - Name the directed K/Q phonon channels, support explicit band edges and

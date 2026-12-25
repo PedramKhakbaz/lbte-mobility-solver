@@ -3,7 +3,7 @@ message: "Cite this software and the sources of the material parameters used. Or
 type: software
 license: MIT
 title: "MRT-LBTE Mobility Solver"
-version: 0.3.0.dev0
+version: 0.3.0
 repository-code: "https://github.com/PedramKhakbaz/lbte-mobility-solver"
 authors:
   - family-names: Khakbaz

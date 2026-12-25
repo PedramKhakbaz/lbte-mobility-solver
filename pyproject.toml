@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mos2-mrt"
-version = "0.3.0.dev0"
+version = "0.3.0"
 description = "Low-field mobility and sheet transport in 2D semiconductors with material-specific inputs"
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
