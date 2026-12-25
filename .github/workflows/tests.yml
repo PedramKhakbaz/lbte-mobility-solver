@@ -63,9 +63,17 @@ jobs:
           python -m build --sdist
           python -m pip wheel --no-deps dist/*.tar.gz --wheel-dir wheelhouse
           python -m pip install --force-reinstall --no-deps wheelhouse/*.whl
-      - name: Smoke check outside the checkout
+      - name: Verify the installed wheel and its material interface
         working-directory: ${{ runner.temp }}
-        run: python -m mrt validate --suite sio2 --output "${{ github.workspace }}/checks/installed.json"
+        run: |
+          python -m mrt validate --suite sio2 --output "${{ github.workspace }}/checks/installed.json"
+          python "${{ github.workspace }}/examples/replay_mos2.py"
+          mrt-lbte run \
+            --material "${{ github.workspace }}/examples/materials/ws2.json" \
+            --state "${{ github.workspace }}/examples/states/intrinsic.json" \
+            --output "${{ github.workspace }}/checks/ws2.json"
+      - name: Record distribution checksums
+        run: sha256sum dist/*.tar.gz wheelhouse/*.whl > checks/SHA256SUMS
       - name: Retain regression and distribution artifacts
         if: always()
         uses: actions/upload-artifact@v7
@@ -73,6 +81,7 @@ jobs:
           name: distribution-and-validation
           path: |
             checks/*.json
+            checks/SHA256SUMS
             dist/*.tar.gz
             wheelhouse/*.whl
           if-no-files-found: ignore
