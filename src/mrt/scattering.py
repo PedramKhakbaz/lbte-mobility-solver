@@ -5,6 +5,7 @@ No Matthiessen mobility shortcut: operators are summed before the coupled solve.
 
 import numpy as np
 from scipy import sparse
+from .bands import snap_grid_steps
 from .constants import EPS0, HBAR, KB, Q
 from .screening import lookup
 from .materials import CHANNELS, mos2_reference
@@ -40,7 +41,7 @@ def optical_kernel(dp, initial, final, phonon_J, config, emission=False):
 def phonon_energies(config, material):
     step = config.energy_step_eV * Q
     energy = {
-        mode: np.floor(meV * 0.001 * Q / step) * step
+        mode: np.floor(snap_grid_steps(meV * 0.001 * Q / step)) * step
         for mode, meV in material["phonon_meV"].items()
     }
     if min(energy.values()) <= 0:

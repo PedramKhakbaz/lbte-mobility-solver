@@ -100,6 +100,12 @@ def _dataset_edges(config):
     return edges, axes
 
 
+def snap_grid_steps(steps):
+    """Preserve exact bin boundaries across floating point unit conversions."""
+    nearest = np.rint(steps)
+    return np.where(abs(steps - nearest) <= 4 * np.spacing(steps), nearest, steps)
+
+
 def build_bands(config, material=None):
     if material is None:
         params = mos2_reference()["bands"]
@@ -114,9 +120,7 @@ def build_bands(config, material=None):
     qmin = min(edges[1:])
     steps = (np.array([edges[0], qmin]) - minimum) / (config.energy_step_eV * Q)
     if material is not None:
-        # Keep a nominal integer offset on its bin despite roundoff in eV to J.
-        nearest = np.rint(steps)
-        steps = np.where(abs(steps - nearest) <= 4 * np.spacing(steps), nearest, steps)
+        steps = snap_grid_steps(steps)
     offsets = np.floor(steps).astype(int)
     mk = params["K_mass_m0"] * M0
     return BandModel(
